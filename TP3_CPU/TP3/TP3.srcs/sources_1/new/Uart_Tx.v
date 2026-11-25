@@ -47,7 +47,7 @@ module uart_tx
     reg [ND_TICK - 1 : 0]next_tick_count;
     reg [ND_BIT - 1 : 0] next_bit_count;
 
-    // FSM - State Reg
+    // FSM - Reg de Estado
     always @(posedge i_clk)
     begin
         if (i_reset)
@@ -68,7 +68,7 @@ module uart_tx
             end
     end
 
-    // Next State Logic & Output Logic
+    // Logica de siguiente estado & Logica de salida
     always @(*)
     begin
         next_state_reg  = state_reg;

@@ -1,0 +1,19 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" \
+"../../../../TP3.srcs/sources_1/new/Baud_Rate_Generator.v" \
+"../../../../TP3.srcs/sources_1/new/Debug_Unit.v" \
+"../../../../TP3.srcs/sources_1/new/Fifo.v" \
+"../../../../TP3.srcs/sources_1/new/Uart_RX.v" \
+"../../../../TP3.srcs/sources_1/new/Uart_Top.v" \
+"../../../../TP3.srcs/sources_1/new/Uart_Tx.v" \
+"../../../../TP3.srcs/sources_1/new/Command_Decoder.v" \
+"../../../../TP3.srcs/sources_1/new/Program_Loader.v" \
+"../../../../TP3.srcs/sources_1/new/Execution_Controller.v" \
+"../../../../TP3.srcs/sources_1/new/Serializer.v" \
+"../../../../TP3.srcs/sim_1/new/tb_uart_top.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

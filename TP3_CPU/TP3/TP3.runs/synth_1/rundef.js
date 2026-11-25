@@ -28,7 +28,7 @@ eval( EAInclude(ISEJScriptLib) );
 
 
 ISEStep( "vivado",
-         "-log Uart_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Uart_Top.tcl" );
+         "-log Debug_Unit_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Debug_Unit_Top.tcl" );
 
 
 

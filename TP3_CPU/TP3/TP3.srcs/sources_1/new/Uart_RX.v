@@ -41,6 +41,7 @@ module UartRx
 
     reg rx_meta, rx_sync;
 
+    // FSM - Reg de Estado
     always @(posedge i_clk)
     begin
         if (i_reset) 
@@ -55,6 +56,7 @@ module UartRx
         end
     end
 
+    // Logica de siguiente estado & Logica de salida
     always @(posedge i_clk)
     begin
         if (i_reset)

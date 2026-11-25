@@ -1,6 +1,6 @@
 
 *** Running vivado
-    with args -log Uart_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Uart_Top.tcl
+    with args -log Debug_Unit_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Debug_Unit_Top.tcl
 
 INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 25-aug-2027.
 #-----------------------------------------------------------
@@ -8,56 +8,62 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Mon Nov  9 12:27:41 2026
-# Process ID         : 18799
+# Start of session at: Tue Nov 24 21:54:58 2026
+# Process ID         : 55593
 # Current directory  : /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1
-# Command line       : vivado -log Uart_Top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Uart_Top.tcl
-# Log file           : /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/Uart_Top.vds
+# Command line       : vivado -log Debug_Unit_Top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Debug_Unit_Top.tcl
+# Log file           : /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/Debug_Unit_Top.vds
 # Journal file       : /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/vivado.jou
 # Running On         : santiagoalasia-X510UQ
 # Platform           : Linuxmint
 # Operating System   : Linux Mint 22.3
 # Processor Detail   : Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz
-# CPU Frequency      : 3100.085 MHz
+# CPU Frequency      : 3099.973 MHz
 # CPU Physical cores : 2
 # CPU Logical cores  : 4
 # Host memory        : 8200 MB
 # Swap memory        : 2147 MB
 # Total Virtual      : 10347 MB
-# Available Virtual  : 3977 MB
+# Available Virtual  : 4362 MB
 #-----------------------------------------------------------
 
 ****** Vivado v2026.1 (64-bit)
   **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Mon Nov  9 12:27:41 2026
+  **** Start of session at: Tue Nov 24 21:54:58 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
-source Uart_Top.tcl -notrace
-create_project: Time (s): cpu = 00:00:24 ; elapsed = 00:00:09 . Memory (MB): peak = 1730.141 ; gain = 285.059 ; free physical = 941 ; free virtual = 3125
-Command: synth_design -top Uart_Top -part xc7a35tcpg236-1
+source Debug_Unit_Top.tcl -notrace
+create_project: Time (s): cpu = 00:00:22 ; elapsed = 00:00:07 . Memory (MB): peak = 1726.172 ; gain = 283.059 ; free physical = 862 ; free virtual = 3708
+Command: synth_design -top Debug_Unit_Top -part xc7a35tcpg236-1
 Starting synth_design
 Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
 INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 18947
+INFO: [Synth 8-7075] Helper process launched with PID 55654
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 2213.398 ; gain = 483.258 ; free physical = 251 ; free virtual = 2587
+Starting Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2212.820 ; gain = 486.648 ; free physical = 290 ; free virtual = 3001
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'Uart_Top' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:10]
+INFO: [Synth 8-6157] synthesizing module 'Debug_Unit_Top' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Debug_Unit.v:18]
+INFO: [Synth 8-6157] synthesizing module 'Uart_Top' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:14]
+	Parameter CLK_FREQ_HZ bound to: 100000000 - type: integer 
+	Parameter BAUD_RATE bound to: 115200 - type: integer 
+	Parameter OVERSAMPLING bound to: 16 - type: integer 
+	Parameter NS_TICKS bound to: 16 - type: integer 
+	Parameter N_DIR bound to: 16 - type: integer 
 INFO: [Synth 8-6157] synthesizing module 'BaudGenerator' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Baud_Rate_Generator.v:11]
 	Parameter CLK_FREQ_HZ bound to: 100000000 - type: integer 
-	Parameter BAUD_RATE bound to: 19200 - type: integer 
+	Parameter BAUD_RATE bound to: 115200 - type: integer 
 	Parameter OVERSAMPLING bound to: 16 - type: integer 
 INFO: [Synth 8-6155] done synthesizing module 'BaudGenerator' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Baud_Rate_Generator.v:11]
 INFO: [Synth 8-6157] synthesizing module 'UartRx' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_RX.v:11]
 	Parameter NB_DATA bound to: 8 - type: integer 
 	Parameter NS_TICK bound to: 16 - type: integer 
 	Parameter N_TICKS bound to: 16 - type: integer 
-INFO: [Synth 8-226] default block is never used [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_RX.v:86]
+INFO: [Synth 8-226] default block is never used [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_RX.v:88]
 INFO: [Synth 8-6155] done synthesizing module 'UartRx' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_RX.v:11]
 INFO: [Synth 8-6157] synthesizing module 'fifo' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Fifo.v:11]
 	Parameter NB_DATA bound to: 8 - type: integer 
@@ -68,36 +74,39 @@ INFO: [Synth 8-6157] synthesizing module 'uart_tx' [/home/santiagoalasia/Documen
 	Parameter TICKS_POR_BIT bound to: 16 - type: integer 
 	Parameter NS_TICK bound to: 16 - type: integer 
 INFO: [Synth 8-6155] done synthesizing module 'uart_tx' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Tx.v:10]
-INFO: [Synth 8-6155] done synthesizing module 'Uart_Top' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:10]
-WARNING: [Synth 8-3848] Net o_read_done in module/entity Uart_Top does not have driver. [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:27]
-WARNING: [Synth 8-3848] Net o_data_rx in module/entity Uart_Top does not have driver. [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:29]
-WARNING: [Synth 8-3848] Net write_fifo_tx in module/entity Uart_Top does not have driver. [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:46]
-WARNING: [Synth 8-3848] Net data_fifo_tx in module/entity Uart_Top does not have driver. [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:51]
-WARNING: [Synth 8-3848] Net read_fifo_rx in module/entity Uart_Top does not have driver. [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:37]
-WARNING: [Synth 8-7129] Port o_read_done in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[7] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[6] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[5] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[4] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[3] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[2] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[1] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[0] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[7] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[6] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[5] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[4] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[3] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[2] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[1] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[0] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_write_fifo_tx in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_read_fifo_rx in module Uart_Top is either unconnected or has no load
+INFO: [Synth 8-6155] done synthesizing module 'Uart_Top' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v:14]
+INFO: [Synth 8-6157] synthesizing module 'Command_Decoder' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Command_Decoder.v:21]
+	Parameter NB_DATA bound to: 8 - type: integer 
+	Parameter IMEM_DEPTH bound to: 256 - type: integer 
+	Parameter CLK_FREQ_HZ bound to: 100000000 - type: integer 
+	Parameter TIMEOUT_MS bound to: 50 - type: integer 
+INFO: [Synth 8-226] default block is never used [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Command_Decoder.v:85]
+INFO: [Synth 8-6155] done synthesizing module 'Command_Decoder' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Command_Decoder.v:21]
+INFO: [Synth 8-6157] synthesizing module 'Program_Loader' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Program_Loader.v:35]
+	Parameter IMEM_DEPTH bound to: 256 - type: integer 
+	Parameter DMEM_DEPTH bound to: 256 - type: integer 
+	Parameter HALT_WORD bound to: 1048691 - type: integer 
+INFO: [Synth 8-226] default block is never used [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Program_Loader.v:124]
+INFO: [Synth 8-6155] done synthesizing module 'Program_Loader' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Program_Loader.v:35]
+INFO: [Synth 8-6157] synthesizing module 'Execution_Controller' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Execution_Controller.v:27]
+	Parameter DRAIN bound to: 4 - type: integer 
+	Parameter RESET_CYCLES bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'Execution_Controller' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Execution_Controller.v:27]
+INFO: [Synth 8-6157] synthesizing module 'Serializer' [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Serializer.v:29]
+	Parameter W_IF_ID bound to: 64 - type: integer 
+	Parameter W_ID_EX bound to: 133 - type: integer 
+	Parameter W_EX_MEM bound to: 101 - type: integer 
+	Parameter W_MEM_WB bound to: 101 - type: integer 
+	Parameter DMEM_AW bound to: 8 - type: integer 
+	Parameter READ_LATENCY bound to: 1 - type: integer 
+INFO: [Synth 8-226] default block is never used [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Serializer.v:245]
+INFO: [Synth 8-6155] done synthesizing module 'Serializer' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Serializer.v:29]
+INFO: [Synth 8-6155] done synthesizing module 'Debug_Unit_Top' (0#1) [/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Debug_Unit.v:18]
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 2299.367 ; gain = 569.227 ; free physical = 192 ; free virtual = 2494
+Finished Synthesize : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 2304.789 ; gain = 578.617 ; free physical = 184 ; free virtual = 2907
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2314.211 ; gain = 584.070 ; free physical = 167 ; free virtual = 2465
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2319.633 ; gain = 593.461 ; free physical = 144 ; free virtual = 2914
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -105,11 +114,15 @@ Start Loading Part and Timing Information
 Loading part: xc7a35tcpg236-1
 INFO: [Device 21-403] Loading part xc7a35tcpg236-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2314.211 ; gain = 584.070 ; free physical = 164 ; free virtual = 2464
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2319.633 ; gain = 593.461 ; free physical = 144 ; free virtual = 2914
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'UartRx'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg_reg' in module 'fifo'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg_reg' in module 'uart_tx'
+INFO: [Synth 8-802] inferred FSM for state register 't_state_reg' in module 'Uart_Top'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Command_Decoder'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Execution_Controller'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'Serializer'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -136,8 +149,51 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg_reg' using encod
                     STOP |                               11 |                               11
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg_reg' using encoding 'sequential' in module 'uart_tx'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              001 |                               00
+                     REQ |                              010 |                               01
+                    WAIT |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 't_state_reg' using encoding 'one-hot' in module 'Uart_Top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+                  DECODE |                              001 |                              001
+                  LEN_LO |                              010 |                              011
+                  LEN_HI |                              011 |                              100
+                    DATA |                              100 |                              101
+                    EXEC |                              101 |                              010
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Command_Decoder'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                   RESET |                              000 |                              000
+                    IDLE |                              010 |                              001
+                    STEP |                              101 |                              010
+                     RUN |                              100 |                              011
+                    DUMP |                              011 |                              100
+                    WAIT |                              001 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'Execution_Controller'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                         00000010 |                              000
+                     HDR |                         00001000 |                              001
+                  LEN_LO |                         10000000 |                              010
+                  LEN_HI |                         01000000 |                              011
+                   FETCH |                         00100000 |                              100
+                    SEND |                         00010000 |                              101
+                NEXT_SEC |                         00000100 |                              110
+                    DONE |                         00000001 |                              111
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'Serializer'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2331.125 ; gain = 600.984 ; free physical = 141 ; free virtual = 2430
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:20 ; elapsed = 00:00:18 . Memory (MB): peak = 2343.656 ; gain = 617.484 ; free physical = 232 ; free virtual = 2914
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
@@ -145,33 +201,52 @@ Start RTL Component Statistics
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
-	   2 Input    9 Bit       Adders := 1     
-	   2 Input    8 Bit       Adders := 1     
+	   2 Input   18 Bit       Adders := 1     
+	   2 Input    9 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 3     
+	   2 Input    6 Bit       Adders := 1     
 	   2 Input    5 Bit       Adders := 2     
-	   2 Input    4 Bit       Adders := 8     
-	   2 Input    3 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 9     
+	   2 Input    3 Bit       Adders := 3     
+	   2 Input    2 Bit       Adders := 3     
 +---Registers : 
-	                9 Bit    Registers := 1     
-	                8 Bit    Registers := 5     
+	               32 Bit    Registers := 2     
+	               18 Bit    Registers := 1     
+	                9 Bit    Registers := 4     
+	                8 Bit    Registers := 9     
+	                6 Bit    Registers := 1     
 	                5 Bit    Registers := 2     
-	                4 Bit    Registers := 6     
-	                3 Bit    Registers := 1     
-	                1 Bit    Registers := 9     
+	                4 Bit    Registers := 7     
+	                3 Bit    Registers := 4     
+	                2 Bit    Registers := 4     
+	                1 Bit    Registers := 18    
 +---RAMs : 
 	              128 Bit	(16 X 8 bit)          RAMs := 2     
 +---Muxes : 
-	   4 Input    8 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 1     
+	   6 Input   18 Bit        Muxes := 1     
+	   8 Input    9 Bit        Muxes := 3     
+	   4 Input    8 Bit        Muxes := 3     
+	   8 Input    8 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 3     
+	   8 Input    7 Bit        Muxes := 1     
 	   2 Input    4 Bit        Muxes := 3     
 	   4 Input    4 Bit        Muxes := 2     
 	   4 Input    3 Bit        Muxes := 1     
-	   3 Input    3 Bit        Muxes := 2     
-	   2 Input    3 Bit        Muxes := 2     
-	   4 Input    2 Bit        Muxes := 2     
+	   3 Input    3 Bit        Muxes := 7     
+	   2 Input    3 Bit        Muxes := 13    
+	   6 Input    3 Bit        Muxes := 4     
+	  16 Input    3 Bit        Muxes := 1     
+	   8 Input    3 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 3     
 	   2 Input    2 Bit        Muxes := 2     
-	   3 Input    2 Bit        Muxes := 2     
-	   2 Input    1 Bit        Muxes := 14    
-	   4 Input    1 Bit        Muxes := 11    
-	   3 Input    1 Bit        Muxes := 4     
+	   3 Input    2 Bit        Muxes := 3     
+	   8 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 35    
+	   4 Input    1 Bit        Muxes := 13    
+	   3 Input    1 Bit        Muxes := 6     
+	   6 Input    1 Bit        Muxes := 9     
+	   8 Input    1 Bit        Muxes := 8     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -188,48 +263,84 @@ No constraint files found.
 ---------------------------------------------------------------------------------
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-6014] Unused sequential element fifo_rx_inst/mem_reg was removed. 
-WARNING: [Synth 8-7129] Port o_read_done in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[7] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[6] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[5] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[4] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[3] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[2] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[1] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port o_data_rx[0] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[7] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[6] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[5] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[4] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[3] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[2] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[1] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_data_tx[0] in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_write_fifo_tx in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-7129] Port i_read_fifo_rx in module Uart_Top is either unconnected or has no load
-WARNING: [Synth 8-3332] Sequential element (uart_rx_inst/FSM_sequential_state_reg[1]) is unused and will be removed from module Uart_Top.
-WARNING: [Synth 8-3332] Sequential element (uart_rx_inst/FSM_sequential_state_reg[0]) is unused and will be removed from module Uart_Top.
-WARNING: [Synth 8-3332] Sequential element (fifo_rx_inst/FSM_onehot_state_reg_reg[2]) is unused and will be removed from module Uart_Top.
-WARNING: [Synth 8-3332] Sequential element (fifo_rx_inst/FSM_onehot_state_reg_reg[1]) is unused and will be removed from module Uart_Top.
-WARNING: [Synth 8-3332] Sequential element (fifo_rx_inst/FSM_onehot_state_reg_reg[0]) is unused and will be removed from module Uart_Top.
-WARNING: [Synth 8-3332] Sequential element (fifo_tx_inst/FSM_onehot_state_reg_reg[1]) is unused and will be removed from module Uart_Top.
-WARNING: [Synth 8-13374] Removed Unreachable instance i_0 containing BRAMs/URAMs in constant propagation
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[31] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[30] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[29] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[28] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[27] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[26] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[25] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[24] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[23] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[22] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[21] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[20] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[19] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[18] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[17] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[16] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[15] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[14] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[13] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[12] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[11] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[10] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[9] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[8] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[7] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[6] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[5] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[4] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[3] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[2] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[1] driven by constant 0
+WARNING: [Synth 8-3917] design Debug_Unit_Top has port o_dm_wr_data[0] driven by constant 0
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 2457.156 ; gain = 727.016 ; free physical = 149 ; free virtual = 2302
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:27 ; elapsed = 00:00:25 . Memory (MB): peak = 2512.734 ; gain = 786.562 ; free physical = 146 ; free virtual = 2692
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++---------------+------------------------------------+-----------+----------------------+-------------+
+|Module Name    | RTL Object                         | Inference | Size (Depth x Width) | Primitives  | 
++---------------+------------------------------------+-----------+----------------------+-------------+
+|Debug_Unit_Top | uart_top_inst/fifo_tx_inst/mem_reg | Implied   | 16 x 8               | RAM32M x 2  | 
+|Debug_Unit_Top | uart_top_inst/fifo_rx_inst/mem_reg | Implied   | 16 x 8               | RAM32M x 2  | 
++---------------+------------------------------------+-----------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 2457.156 ; gain = 727.016 ; free physical = 149 ; free virtual = 2303
+Finished Timing Optimization : Time (s): cpu = 00:00:27 ; elapsed = 00:00:25 . Memory (MB): peak = 2512.734 ; gain = 786.562 ; free physical = 141 ; free virtual = 2689
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++---------------+------------------------------------+-----------+----------------------+-------------+
+|Module Name    | RTL Object                         | Inference | Size (Depth x Width) | Primitives  | 
++---------------+------------------------------------+-----------+----------------------+-------------+
+|Debug_Unit_Top | uart_top_inst/fifo_tx_inst/mem_reg | Implied   | 16 x 8               | RAM32M x 2  | 
+|Debug_Unit_Top | uart_top_inst/fifo_rx_inst/mem_reg | Implied   | 16 x 8               | RAM32M x 2  | 
++---------------+------------------------------------+-----------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 2457.156 ; gain = 727.016 ; free physical = 149 ; free virtual = 2303
+Finished Technology Mapping : Time (s): cpu = 00:00:27 ; elapsed = 00:00:26 . Memory (MB): peak = 2512.734 ; gain = 786.562 ; free physical = 141 ; free virtual = 2687
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -247,37 +358,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 132 ; free virtual = 2106
+Finished IO Insertion : Time (s): cpu = 00:00:33 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 180 ; free virtual = 2580
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:33 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 180 ; free virtual = 2580
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:33 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 180 ; free virtual = 2579
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:34 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 180 ; free virtual = 2579
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:34 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 180 ; free virtual = 2579
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:34 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 180 ; free virtual = 2579
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -290,54 +401,67 @@ Report BlackBoxes:
 +-+--------------+----------+
 
 Report Cell Usage: 
-+------+------+------+
-|      |Cell  |Count |
-+------+------+------+
-|1     |BUFG  |     1|
-|2     |LUT1  |     3|
-|3     |LUT2  |     5|
-|4     |LUT3  |     6|
-|5     |LUT4  |    11|
-|6     |LUT5  |    10|
-|7     |LUT6  |     8|
-|8     |FDRE  |    31|
-|9     |FDSE  |     2|
-|10    |IBUF  |     2|
-|11    |OBUF  |     1|
-|12    |OBUFT |     9|
-+------+------+------+
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |BUFG     |     1|
+|2     |CARRY4   |    13|
+|3     |LUT1     |    27|
+|4     |LUT2     |    33|
+|5     |LUT3     |    90|
+|6     |LUT4     |    61|
+|7     |LUT5     |    85|
+|8     |LUT6     |   282|
+|9     |RAM32M   |     2|
+|10    |RAM32X1D |     4|
+|11    |FDRE     |   313|
+|12    |FDSE     |     7|
+|13    |IBUF     |   508|
+|14    |OBUF     |    99|
++------+---------+------+
 
 Report Instance Areas: 
-+------+----------------------+--------------+------+
-|      |Instance              |Module        |Cells |
-+------+----------------------+--------------+------+
-|1     |top                   |              |    89|
-|2     |  baud_generator_inst |BaudGenerator |    22|
-|3     |  fifo_tx_inst        |fifo          |    17|
-|4     |  uart_tx_inst        |uart_tx       |    36|
-+------+----------------------+--------------+------+
++------+----------------------------+---------------------+------+
+|      |Instance                    |Module               |Cells |
++------+----------------------------+---------------------+------+
+|1     |top                         |                     |  1525|
+|2     |  command_decoder_inst      |Command_Decoder      |   158|
+|3     |  execution_controller_inst |Execution_Controller |    48|
+|4     |  program_loader_inst       |Program_Loader       |   116|
+|5     |  serializer_inst           |Serializer           |   373|
+|6     |  uart_top_inst             |Uart_Top             |   222|
+|7     |    baud_generator_inst     |BaudGenerator        |    14|
+|8     |    fifo_rx_inst            |fifo                 |    57|
+|9     |    fifo_tx_inst            |fifo_0               |    56|
+|10    |    uart_rx_inst            |UartRx               |    39|
+|11    |    uart_tx_inst            |uart_tx              |    52|
++------+----------------------------+---------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:34 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 180 ; free virtual = 2579
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 51 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2656.969 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
-Synthesis Optimization Complete : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 2659.938 ; gain = 926.828 ; free physical = 135 ; free virtual = 2106
+Synthesis finished with 0 errors, 0 critical warnings and 32 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:34 ; elapsed = 00:00:32 . Memory (MB): peak = 2670.547 ; gain = 944.375 ; free physical = 178 ; free virtual = 2578
+Synthesis Optimization Complete : Time (s): cpu = 00:00:34 ; elapsed = 00:00:32 . Memory (MB): peak = 2673.516 ; gain = 944.375 ; free physical = 178 ; free virtual = 2578
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2670.844 ; gain = 0.000 ; free physical = 188 ; free virtual = 2095
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2685.422 ; gain = 0.000 ; free physical = 304 ; free virtual = 2704
+INFO: [Netlist 29-17] Analyzing 19 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2779.410 ; gain = 0.000 ; free physical = 169 ; free virtual = 2091
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2793.020 ; gain = 0.000 ; free physical = 199 ; free virtual = 2617
 INFO: [Project 1-111] Unisim Transformation Summary:
-No Unisim elements were transformed.
+  A total of 6 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 2 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
 
-Synth Design complete | Checksum: 1535c75b
+Synth Design complete | Checksum: 5939e444
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
-27 Infos, 51 Warnings, 0 Critical Warnings and 0 Errors encountered.
+50 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:35 ; elapsed = 00:00:33 . Memory (MB): peak = 2782.379 ; gain = 1052.238 ; free physical = 169 ; free virtual = 2088
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1868.710; main = 1868.710; forked = 277.425
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3493.102; main = 2782.383; forked = 1045.957
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2806.391 ; gain = 0.000 ; free physical = 169 ; free virtual = 2085
-INFO: [Common 17-1381] The checkpoint '/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/Uart_Top.dcp' has been generated.
-INFO: [Vivado 12-24828] Executing command : report_utilization -file Uart_Top_utilization_synth.rpt -pb Uart_Top_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Mon Nov  9 12:28:27 2026...
+synth_design: Time (s): cpu = 00:00:42 ; elapsed = 00:00:37 . Memory (MB): peak = 2795.988 ; gain = 1069.816 ; free physical = 181 ; free virtual = 2605
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1935.205; main = 1894.506; forked = 275.688
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3648.695; main = 2795.992; forked = 1045.957
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2820.000 ; gain = 0.000 ; free physical = 180 ; free virtual = 2605
+INFO: [Common 17-1381] The checkpoint '/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/Debug_Unit_Top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file Debug_Unit_Top_utilization_synth.rpt -pb Debug_Unit_Top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Nov 24 21:55:47 2026...

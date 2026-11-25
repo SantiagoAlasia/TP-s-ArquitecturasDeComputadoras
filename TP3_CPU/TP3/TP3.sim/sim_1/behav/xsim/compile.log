@@ -1,0 +1,24 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Baud_Rate_Generator.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module BaudGenerator
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Debug_Unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Debug_Top
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_RX.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module UartRx
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Uart_Top
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Uart_Tx.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module uart_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Command_Decoder.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Command_Decoder
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Program_Loader.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Program_Loader
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Execution_Controller.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Execution_Controller
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Serializer.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Serializer
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sim_1/new/tb_uart_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_uart_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

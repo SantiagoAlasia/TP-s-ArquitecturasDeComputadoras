@@ -1,6 +1,6 @@
 ---
 title: Registro de decisiones
-date: 2026-11-09
+date: 2026-11-21
 tags: [decisiones, enunciado, diseno]
 aliases: [Decisiones, Log de decisiones, Respuestas al enunciado]
 ---
@@ -45,7 +45,7 @@ El enunciado pide documentar las decisiones y su porqué. Este registro las reú
 | D10 | `o_rx_read` sostenido hasta `done` | La FIFO solo muestrea `i_read` en `IDLE`; un pulso podía perderse y el `Interface.v` viejo se colgaba | Pulso de un ciclo |
 | D11 | Solo el Serializer escribe en la FIFO TX | Evita arbitraje y que una respuesta se intercale en medio de un snapshot | Decoder y Serializer escriben |
 | D12 | El Decoder no conoce el estado del CPU | Desacopla bloques; decide el Controller | Entrada `cpu_running` en el Decoder |
-| D13 | Timeout de 50 ms entre bytes en un `p`; `nwords <= 0` al abortar | Una pérdida de bytes no cuelga la FSM ni deja un programa a medias ejecutable | Sin timeout |
+| D13 | Timeout de 50 ms entre bytes en un `p` | Una pérdida de bytes no cuelga la FSM del Decoder; el Loader queda ocupado, así que un programa a medias no se ejecuta | Sin timeout |
 | D27 | Baud rate recomendado: 115200 | Snapshot de ~19 ms contra ~100 ms a 19200 | Mantener 19200 |
 
 ## Loader, Controller y Serializer
@@ -83,4 +83,14 @@ Limitaciones del `hwm`: si el programa inicializa `sp` en el tope de la memoria,
 | D32 | Entorno con `venv`, no Docker | Dos dependencias; el puerto serie en contenedores es incómodo | Docker |
 | D33 | La TUI no manda comandos hasta recibir `M` | Evita un `p` durante un volcado (el `CLEAR` pisaría la lectura) | Control de flujo por hardware |
 
-Related: [Arquitectura general](01-arquitectura.md), [Protocolo UART](02-protocolo-uart.md), [Program Loader](05-program-loader.md), [Execution Controller](06-execution-controller.md), [Pendientes y riesgos](11-pendientes.md)
+## Integración (RTL)
+
+| ID | Decisión | Motivo | Alternativas descartadas |
+|---|---|---|---|
+| D34 | `Debug_Unit_Top` es el módulo más alto de la Debug Unit e instancia la UART y los cuatro bloques | Todo queda contenido en la unidad de debug; el resto del sistema solo ve los pines de la UART y el contrato con el CPU | Un `Debug_Unit` sin UART y un top aparte que los una |
+| D35 | `Uart_Top` reescrito como núcleo UART (sin Interface ni ALU) | El original estaba atado a la ALU del TP anterior | Mantener el original y puentearlo |
+| D36 | `rx_pending`: el pulso `rx_done` se retiene hasta `o_done_write` | La FIFO solo muestrea `i_write` en `IDLE`; un pulso podía perderse | Pulso directo; rediseñar la FIFO |
+| D37 | Alimentador de TX de 3 estados con handshake, en lugar de `read_pulse` | Con el pulso por flanco, una lectura perdida trababa la transmisión | Mantener `read_pulse` |
+| D38 | El Decoder no tiene `o_nwords` ni `o_error`; el Controller usa solo `prog_ok = !ld_busy` | Menos señales entre bloques; una carga incompleta ya deja al Loader ocupado | Registro de "programa válido" con `nwords`; bit "programa cargado" en el Loader. Limitación: ver [Execution Controller](06-execution-controller.md) |
+
+Related: [Arquitectura general](01-arquitectura.md), [Protocolo UART](02-protocolo-uart.md), [Program Loader](05-program-loader.md), [Execution Controller](06-execution-controller.md), [Módulos RTL](13-rtl-modulos.md), [Pendientes y riesgos](11-pendientes.md)

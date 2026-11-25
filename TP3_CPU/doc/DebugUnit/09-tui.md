@@ -1,6 +1,6 @@
 ---
 title: TUI
-date: 2026-11-09
+date: 2026-11-21
 tags: [tui, textual, python, interfaz]
 aliases: [Interfaz, rvdebug, Textual]
 ---
@@ -9,22 +9,20 @@ aliases: [Interfaz, rvdebug, Textual]
 
 Up: [Índice](INDEX.md)
 
-Interfaz de terminal para operar la Debug Unit, al estilo de lazygit: **una sola pantalla** con toda la información y una barra de atajos. Código en `rvdebug/` (Python, [Textual](https://textual.textualize.io/) y pyserial). Probada en modo headless, sin FPGA.
+Interfaz de terminal para operar la Debug Unit, al estilo de lazygit: **una sola pantalla** con toda la información y una barra de atajos. Código en `rvdebug/` (Python, [Textual](https://textual.textualize.io/) y pyserial).
 
 ## Disposición
 
 ```
 ┌─ 1 Programa ─────────┐┌─ 2 Registros ─────────────────────┐
 │                      ││  (4 columnas x 8)                 │
-│                      │└───────────────────────────────────┘  
-│  (alto completo,     │┌─ 3 Memoria de datos ──────────────┐
-│   sigue al PC)       ││                                   │
-│                      │└───────────────────────────────────┘   
-|                      │┌─ 4 Pipeline (latches) ────────────┐
+│                      │├─ 3 Memoria de datos ──────────────┤
 │                      ││                                   │
-│                      │└───────────────────────────────────┘
-|                      │┌─ 5 Log UART ──────────────────────┐
-│                      ││                                   │                    └──────────────────────┘└───────────────────────────────────┘
+│  (alto completo,     │├─ 4 Pipeline (latches) ────────────┤
+│   sigue al PC)       ││                                   │
+│                      │├─ 5 Log UART ──────────────────────┤
+│                      ││                                   │
+└──────────────────────┘└───────────────────────────────────┘
  PAUSADO │ PC 0x0010 │ /dev/ttyUSB1 @ 115200 │ demo.asm      p Programa  c Continuo  s Paso ...
 ```
 
@@ -82,11 +80,10 @@ Las constantes están al principio de `tui.py`; el bloque `CSS` repite algunas c
 ## Cómo ejecutarla
 
 ```bash
-cd ~/TP3/TUI
+cd ~/tp-riscv/rvdebug
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt     # ojo: con -r
-cd ~/TP3/TUI/src
 python tui.py                       # solo interfaz, sin puerto
 python tui.py --port /dev/ttyUSB1   # con la FPGA
 ```

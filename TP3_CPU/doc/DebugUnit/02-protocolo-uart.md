@@ -1,6 +1,6 @@
 ---
 title: Protocolo UART
-date: 2026-11-09
+date: 2026-11-21
 tags: [protocolo, uart, debug-unit]
 aliases: [Protocolo, Comandos, Tramas]
 ---
@@ -19,19 +19,19 @@ Define cómo se hablan la PC (la [TUI](09-tui.md)) y la Debug Unit. Lo implement
 
 ## Comandos (PC a FPGA)
 
-| Byte | Código | Argumentos | Efecto | Respuesta |
-|---|---|---|---|---|
-| `p` | `0x70` | `N_lo`, `N_hi`, luego `4·N` bytes | Frena y resetea el CPU y carga el programa (N instrucciones) | Opcional: `K` |
-| `c` | `0x63` | ninguno | Modo continuo: corre hasta HALT y drena el pipeline | Snapshot |
-| `s` | `0x73` | ninguno | Un paso (un ciclo de clock) | Snapshot |
+| Byte | Código | Argumentos                        | Efecto                                                       | Respuesta |
+| ---- | ------ | --------------------------------- | ------------------------------------------------------------ | --------- |
+| `p`  | `0x70` | `N_lo`, `N_hi`, luego `4·N` bytes | Frena y resetea el CPU y carga el programa (N instrucciones) |           |
+| `c`  | `0x63` | ninguno                           | Modo continuo: corre hasta HALT y drena el pipeline          | Snapshot  |
+| `s`  | `0x73` | ninguno                           | Un paso (un ciclo de clock)                                  | Snapshot  |
 
 Reglas:
 
 - `p` es **siempre válido**, incluso con el CPU corriendo. Es la salida de emergencia ante un bucle infinito.
-- Si llega un `c` o `s` y el CPU ya está en HALT (o no hay programa válido), el Controller no lo habilita pero **igual responde con un snapshot** con el flag `halted = 1`. Así la TUI nunca queda esperando.
-- Un byte desconocido en modo comando se ignora (el Decoder emite el pulso `error`, que hoy no se transmite).
-- `N` se cuenta en **instrucciones** (2 bytes), no en bytes, así nunca queda un múltiplo de 4 roto. Rango válido: 1 a `IMEM_DEPTH - 1` (hay que dejar lugar para al menos un HALT; ver [pendientes](11-pendientes.md)).
-- Si durante un `p` pasan más de 50 ms sin recibir un byte, se aborta la carga y `nwords` queda en 0.
+- Si llega un `c` o `s` y el CPU ya está en HALT (o el Loader está ocupado, por ejemplo con una carga incompleta), el Controller no lo habilita pero **igual responde con un snapshot**. Así la TUI nunca queda esperando.
+- Un byte desconocido en modo comando se ignora.
+- `N` se cuenta en **instrucciones** (2 bytes), no en bytes, así nunca queda un múltiplo de 4 roto. Rango válido: 1 a `IMEM_DEPTH - 1` (hay que dejar lugar para al menos un HALT).
+- Si durante un `p` pasan más de 50 ms sin recibir un byte, el Decoder aborta y vuelve a esperar comandos. Lo mismo ocurre con una longitud inválida. En ambos casos el Loader queda esperando bytes (con `busy = 1`), así que `c` y `s` no ejecutan hasta el próximo `p` completo.
 
 Ejemplo: cargar 2 instrucciones y ejecutar en continuo.
 

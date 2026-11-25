@@ -1,6 +1,6 @@
 ---
 title: Glosario
-date: 2026-11-09
+date: 2026-11-21
 tags: [glosario, terminos]
 aliases: [Términos, hwm, ABI]
 ---

@@ -1,6 +1,6 @@
 ---
 title: Serializer
-date: 2026-11-09
+date: 2026-11-21
 tags: [fsm, serializer, snapshot, uart]
 aliases: [Byte Pusher, Snapshot, Dump]
 ---

@@ -1,6 +1,6 @@
 ---
 title: Program Loader
-date: 2026-11-09
+date: 2026-11-21
 tags: [fsm, loader, memoria]
 aliases: [Loader, CLEAR, FILL]
 ---
@@ -79,14 +79,14 @@ Casi todo el tiempo es esperar bytes de la UART.
 
 ## Reglas de interacción
 
-- **`busy` frena la ejecución.** El Controller usa `prog_ok = (nwords != 0) && !busy`.
+- **`busy` frena la ejecución.** El Controller usa `prog_ok = !busy`. Como el Decoder no informa cargas rechazadas o abortadas, `busy` también cumple ese papel: tras un `p` incompleto la FSM A queda en `COLLECT` esperando bytes, con `busy = 1`, hasta que llegue un `p` completo (o un nuevo `p`, que la reinicia).
 - **Propiedad de los puertos.** Mientras `busy = 1`, los puertos de escritura de ambas memorias son de la Debug Unit (mux con prioridad a ella). Así una escritura pendiente del CPU no ensucia la memoria recién borrada.
-- **Carga abortada** (timeout): el Decoder deja `nwords = 0`, así que no se ejecuta. El siguiente `p` lo sobrescribe todo, incluido el `FILL`.
+- **Carga abortada** (timeout o longitud inválida): el Loader queda en `COLLECT` con `busy = 1`, así que no se ejecuta. El siguiente `p` lo sobrescribe todo, incluido el `FILL`.
 - **Programa más corto que el anterior:** el `FILL` pisa lo que quedaba, así que no se ejecutan restos.
 
 ## Cambios que esto exige en otros bloques
 
-1. [Command Decoder](04-command-decoder.md): aceptar `N <= IMEM_DEPTH - 1`.
+1. [Command Decoder](04-command-decoder.md): acepta `N <= IMEM_DEPTH - 1` (implementado).
 2. Memoria de datos: puerto de escritura extra desde la Debug Unit.
 3. **Codificación de HALT:** `ebreak` (`0x00100073`) es la opción estándar, aunque es un opcode SYSTEM fuera de la lista de instrucciones a implementar. La misma palabra tiene que estar en el `FILL`, en el decoder del CPU (que activa `halt_seen`) y en el ensamblador; por eso `HALT_WORD` es un parámetro.
 

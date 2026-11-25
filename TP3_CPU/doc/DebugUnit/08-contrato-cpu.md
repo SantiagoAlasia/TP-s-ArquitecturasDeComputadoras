@@ -1,6 +1,6 @@
 ---
 title: Contrato con el CPU
-date: 2026-11-09
+date: 2026-11-21
 tags: [contrato, cpu, senales, pipeline]
 aliases: [Interfaz con el CPU, Señales CPU]
 ---
@@ -9,7 +9,7 @@ aliases: [Interfaz con el CPU, Señales CPU]
 
 Up: [Índice](INDEX.md)
 
-Estado: **borrador, a acordar**. Reúne todo lo que la Debug Unit necesita del CPU y lo que se le pide.
+Estado: **borrador**. Reúne todo lo que la Debug Unit necesita del CPU y lo que se le pide. Estas señales son exactamente los puertos de `Debug_Unit_Top` (ver [Módulos RTL](13-rtl-modulos.md)).
 
 ## Señales
 

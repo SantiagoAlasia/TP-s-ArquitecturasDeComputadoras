@@ -39,16 +39,21 @@ module Execution_Controller
     input  wire        i_cmd_step,
 
     // Estado del sistema
-    input  wire        i_ld_busy,       // Program Loader ocupado
-    input  wire        i_prog_loaded,   // Hay un programa completo cargado
-    input  wire        i_halt_seen,     // El CPU tiene HALT en ID
-    input  wire        i_dump_done,     // El Serializer termino
+    input  wire        i_ld_busy,               // Program Loader ocupado
+    input  wire        i_prog_loaded,           // Hay un programa completo cargado
+    input  wire        i_halt_seen,             // El CPU tiene HALT en ID
+    input  wire        i_dump_done,             // El Serializer termino
 
     // Hacia el CPU y el Serializer
     output wire        o_cpu_en,
     output wire        o_cpu_rst,
     output wire        o_dump_req,
-    output wire [2:0]  o_flags          // {pipe_empty, halted, running}
+    output wire [2:0]  o_flags,                 // {pipe_empty, halted, running}
+    
+    // Hacia el Error Controller
+    output wire        o_error_no_program,      // pulso: se quiere correr el pipeline sin tener cargado un programa
+    output wire        o_error_loader_busy,     // pulso: se quiere correr el pipeline pero el loader esta ocupado
+    output wire        o_error_prog_in_dump     // pulso: se quiere cargar un nuevo programa pero hay uno corriendo
 );
 
     localparam [2:0] RESET = 3'd0;
@@ -65,17 +70,22 @@ module Execution_Controller
     reg       dirty;          // El CPU fue habilitado al menos una vez desde el reset
     reg       prog_pending;
     reg       cpu_en_r;
-
-    wire prog_ok  = i_prog_loaded && !i_ld_busy;
+ 
+    reg       error_no_program, error_loader_busy, error_prog_in_dump;
     wire halting  = i_halt_seen | halt_lat;
     wire halted   = (drain_cnt == DRAIN);
-    wire avanzar   = prog_ok && !halted;
+    
     wire drain_inc = cpu_en_r && halting && (drain_cnt < DRAIN);
+
 
     // FSM - Reg de Estado - Logica de siguiente estado 
     always @(*)
     begin
         state_next = state;
+
+        error_no_program   = 1'b0;
+        error_loader_busy  = 1'b0;
+        error_prog_in_dump = 1'b0;
 
         case (state)
             RESET:
@@ -89,13 +99,59 @@ module Execution_Controller
                     if (i_cmd_prog || prog_pending)
                         state_next = RESET;
                     else if (i_cmd_step)
-                        state_next = avanzar ? STEP : DUMP;
+                        begin 
+                            if (i_prog_loaded)
+                                begin
+                                    if (!i_ld_busy)
+                                    begin
+                                        if (!halted)
+                                            state_next = STEP;
+                                        else
+                                            state_next = DUMP;
+                                    end
+                                    else
+                                        begin
+                                            error_loader_busy = 1'b1; 
+                                            state_next = DUMP;
+                                        end
+                                end
+                            else    
+                                begin
+                                    error_no_program = 1'b1;
+                                    state_next = DUMP;
+                                end
+                        end     
                     else if (i_cmd_run)
-                        state_next = avanzar ? RUN : DUMP;
+                        begin 
+                            if (i_prog_loaded)
+                                begin
+                                    if (!i_ld_busy)
+                                    begin
+                                        if (!halted)
+                                            state_next = RUN;
+                                        else
+                                            state_next = DUMP;
+                                    end
+                                    else
+                                        begin
+                                            error_loader_busy = 1'b1; 
+                                            state_next = DUMP;
+                                        end
+                                end
+                            else    
+                                begin
+                                    error_no_program = 1'b1;
+                                    state_next = DUMP;
+                                end
+                        end
                 end
 
             STEP:
-                state_next = DUMP;
+                begin
+                    if(i_cmd_prog)
+                        error_prog_in_dump = 1'b1;
+                    state_next = DUMP;
+                end
 
             RUN:
                 begin
@@ -106,10 +162,17 @@ module Execution_Controller
                 end
 
             DUMP:
-                state_next = WAIT;
+                begin 
+                    if(i_cmd_prog)
+                        error_prog_in_dump = 1'b1;
+                    state_next = WAIT;
+                end
 
             WAIT:
                 begin
+                    if(i_cmd_prog)
+                        error_prog_in_dump = 1'b1;
+                        
                     if (i_dump_done)
                         state_next = IDLE;
                 end
@@ -161,11 +224,14 @@ module Execution_Controller
         end
     end
 
-    assign o_cpu_en   = cpu_en_r;
-    assign o_cpu_rst  = (state == RESET);
-    assign o_dump_req = (state == DUMP);
-    assign o_flags    = {(!dirty || halted),                       // pipe_empty
-                         halted,                                   // halted
-                         (state == RUN) || (state == STEP)};   // running
+    assign o_cpu_en             = cpu_en_r;
+    assign o_cpu_rst            = (state == RESET);
+    assign o_dump_req           = (state == DUMP);
+    assign o_flags              = {(!dirty || halted),                      // pipe_empty
+                                  halted,                                   // halted
+                                  (state == RUN) || (state == STEP)};       // running
+    assign o_error_no_program   = error_no_program;
+    assign o_error_loader_busy  = error_loader_busy;
+    assign o_error_prog_in_dump = error_prog_in_dump;
 
 endmodule

@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Company: UNC
 // Module Name: Debug Unit 
 // Project Name: TP3
@@ -13,7 +13,7 @@
 //                  - o_rf_addr / i_rf_data, o_dm_rd_addr / i_dm_rd_data : lecturas de debug.
 //                  - i_latch_*            : buses planos; cada uno con su pc en los bits bajos.
 //                  - i_mem_used_words     : 0 si no hubo stores; hwm + 1 en caso contrario.
-//////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 module Debug_Unit_Top
 #(
@@ -40,7 +40,9 @@ module Debug_Unit_Top
     parameter READ_LATENCY  = 1,                    // Latencia de lectura de rf/dmem
 
     parameter IMEM_AW       = $clog2(IMEM_DEPTH),   // No sobrescribir
-    parameter DMEM_AW       = $clog2(DMEM_DEPTH)    // No sobrescribir
+    parameter DMEM_AW       = $clog2(DMEM_DEPTH),   // No sobrescribir
+    
+    parameter NB_ERROR = 6                         // Num. de errores considerados
 )
 (
     input  wire                     i_clk,
@@ -78,7 +80,11 @@ module Debug_Unit_Top
     input  wire [W_IF_ID  - 1 : 0]  i_latch_if_id,
     input  wire [W_ID_EX  - 1 : 0]  i_latch_id_ex,
     input  wire [W_EX_MEM - 1 : 0]  i_latch_ex_mem,
-    input  wire [W_MEM_WB - 1 : 0]  i_latch_mem_wb
+    input  wire [W_MEM_WB - 1 : 0]  i_latch_mem_wb,
+     
+    // LED's
+    input  wire                     i_clear,             // Boton para limpiar los leds de error              
+    output wire [NB_ERROR - 1 : 0]  o_leds
 );
 
     // UART <-> Decoder / Serializer
@@ -98,6 +104,17 @@ module Debug_Unit_Top
     // Controller <-> Serializer
     wire       dump_req, dump_done;
     wire [2:0] flags;
+    
+    // Loader / Controller -> Error Controller
+    wire       error_unknown_cmd;
+    wire       error_bad_len;
+    wire       error_load_timeout;
+    wire       error_no_program;
+    wire       error_loader_busy;
+    wire       error_program_in_dump;
+    
+    // Error Controller -> Serializer
+    wire [5:0] error_flags;
 
     Uart_Top #(
         .CLK_FREQ_HZ  (CLK_FREQ_HZ),
@@ -126,18 +143,21 @@ module Debug_Unit_Top
         .CLK_FREQ_HZ (CLK_FREQ_HZ),
         .TIMEOUT_MS  (TIMEOUT_MS)
     ) command_decoder_inst (
-        .i_clk       (i_clk),
-        .i_reset     (i_reset),
-        .i_rx_data   (rx_data),
-        .i_rx_empty  (rx_empty),
-        .i_rx_done   (rx_done),
-        .o_rx_read   (rx_read),
-        .o_cmd_prog  (cmd_prog),
-        .o_cmd_run   (cmd_run),
-        .o_cmd_step  (cmd_step),
-        .o_ld_valid  (ld_valid),
-        .o_ld_byte   (ld_byte),
-        .o_prog_done (prog_done)
+        .i_clk                (i_clk),
+        .i_reset              (i_reset),
+        .i_rx_data            (rx_data),
+        .i_rx_empty           (rx_empty),
+        .i_rx_done            (rx_done),
+        .o_rx_read            (rx_read),
+        .o_cmd_prog           (cmd_prog),
+        .o_cmd_run            (cmd_run),
+        .o_cmd_step           (cmd_step),
+        .o_error_unknown_cmd  (error_unknown_cmd),   
+        .o_error_bad_len      (error_bad_len),        
+        .o_error_load_timeout (error_load_timeout),
+        .o_ld_valid           (ld_valid),
+        .o_ld_byte            (ld_byte),
+        .o_prog_done          (prog_done)
     );
 
     Program_Loader #(
@@ -145,19 +165,19 @@ module Debug_Unit_Top
         .DMEM_DEPTH (DMEM_DEPTH),
         .HALT_WORD  (HALT_WORD)
     ) program_loader_inst (
-        .i_clk       (i_clk),
-        .i_reset     (i_reset),
-        .i_cmd_prog  (cmd_prog),
-        .i_ld_valid  (ld_valid),
-        .i_ld_byte   (ld_byte),
-        .i_prog_done (prog_done),
-        .o_imem_we   (o_imem_we),
-        .o_imem_addr (o_imem_addr),
-        .o_imem_data (o_imem_data),
-        .o_dm_we     (o_dm_we),
-        .o_dm_addr   (o_dm_wr_addr),
-        .o_dm_data   (o_dm_wr_data),
-        .o_busy      (o_dbg_busy),
+        .i_clk         (i_clk),
+        .i_reset       (i_reset),
+        .i_cmd_prog    (cmd_prog),
+        .i_ld_valid    (ld_valid),
+        .i_ld_byte     (ld_byte),
+        .i_prog_done   (prog_done),
+        .o_imem_we     (o_imem_we),
+        .o_imem_addr   (o_imem_addr),
+        .o_imem_data   (o_imem_data),
+        .o_dm_we       (o_dm_we),
+        .o_dm_addr     (o_dm_wr_addr),
+        .o_dm_data     (o_dm_wr_data),
+        .o_busy        (o_dbg_busy),
         .o_prog_loaded (prog_loaded)
     );
 
@@ -165,19 +185,22 @@ module Debug_Unit_Top
         .DRAIN        (DRAIN),
         .RESET_CYCLES (RESET_CYCLES)
     ) execution_controller_inst (
-        .i_clk       (i_clk),
-        .i_reset     (i_reset),
-        .i_cmd_prog  (cmd_prog),
-        .i_cmd_run   (cmd_run),
-        .i_cmd_step  (cmd_step),
-        .i_ld_busy   (o_dbg_busy),
-        .i_prog_loaded (prog_loaded),
-        .i_halt_seen (i_halt_seen),
-        .i_dump_done (dump_done),
-        .o_cpu_en    (o_cpu_en),
-        .o_cpu_rst   (o_cpu_rst),
-        .o_dump_req  (dump_req),
-        .o_flags     (flags)
+        .i_clk                (i_clk),
+        .i_reset              (i_reset),
+        .i_cmd_prog           (cmd_prog),
+        .i_cmd_run            (cmd_run),
+        .i_cmd_step           (cmd_step),
+        .i_ld_busy            (o_dbg_busy),
+        .i_prog_loaded        (prog_loaded),
+        .i_halt_seen          (i_halt_seen),
+        .i_dump_done          (dump_done),
+        .o_cpu_en             (o_cpu_en),
+        .o_cpu_rst            (o_cpu_rst),
+        .o_dump_req           (dump_req),
+        .o_flags              (flags),
+        .o_error_no_program   (error_no_program),
+        .o_error_loader_busy  (error_loader_busy),    
+        .o_error_prog_in_dump (error_program_in_dump)
     );
 
     Serializer #(
@@ -192,6 +215,7 @@ module Debug_Unit_Top
         .i_reset          (i_reset),
         .i_dump_req       (dump_req),
         .i_flags          (flags),
+        .i_error_flags    (error_flags),
         .i_cpu_pc         (i_cpu_pc),
         .i_mem_used_words (i_mem_used_words),
         .i_latch_if_id    (i_latch_if_id),
@@ -207,6 +231,22 @@ module Debug_Unit_Top
         .o_tx_write       (tx_write),
         .o_tx_data        (tx_data),
         .o_dump_done      (dump_done)
+    );
+    
+    Error_Controller #(
+        .NB_ERROR  (NB_ERROR)
+    ) error_controller_inst(
+        .i_clk                   (i_clk),
+        .i_reset                 (i_reset),
+        .i_clear                 (i_clear),
+        .i_error_unknown_cmd     (error_unknown_cmd),
+        .i_error_bad_len         (error_bad_len),
+        .i_error_load_timeout    (error_load_timeout),
+        .i_error_no_program      (error_no_program),
+        .i_error_loader_busy     (error_loader_busy),
+        .i_error_program_in_dump (error_program_in_dump),
+        .o_error_flags           (error_flags),
+        .o_leds                  (o_leds)
     );
 
 endmodule

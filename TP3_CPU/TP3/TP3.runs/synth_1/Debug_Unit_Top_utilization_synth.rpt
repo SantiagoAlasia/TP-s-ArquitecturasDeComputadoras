@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Tue Nov 24 21:55:47 2026
+| Date         : Wed Nov 25 19:50:21 2026
 | Host         : santiagoalasia-X510UQ running 64-bit Linux Mint 22.3
 | Command      : report_utilization -file Debug_Unit_Top_utilization_synth.rpt -pb Debug_Unit_Top_utilization_synth.pb
 | Design       : Debug_Unit_Top
@@ -31,13 +31,13 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                |  510 |     0 |          0 |     20800 |  2.45 |
-|   LUT as Logic             |  494 |     0 |          0 |     20800 |  2.38 |
+| Slice LUTs*                |  517 |     0 |          0 |     20800 |  2.49 |
+|   LUT as Logic             |  501 |     0 |          0 |     20800 |  2.41 |
 |   LUT as Memory            |   16 |     0 |          0 |      9600 |  0.17 |
 |     LUT as Distributed RAM |   16 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
-| Slice Registers            |  320 |     0 |          0 |     41600 |  0.77 |
-|   Register as Flip Flop    |  320 |     0 |          0 |     41600 |  0.77 |
+| Slice Registers            |  326 |     0 |          0 |     41600 |  0.78 |
+|   Register as Flip Flop    |  326 |     0 |          0 |     41600 |  0.78 |
 |   Register as Latch        |    0 |     0 |          0 |     41600 |  0.00 |
 | F7 Muxes                   |    0 |     0 |          0 |     16300 |  0.00 |
 | F8 Muxes                   |    0 |     0 |          0 |      8150 |  0.00 |
@@ -64,7 +64,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
 | 7     |          Yes |         Set |            - |
-| 313   |          Yes |       Reset |            - |
+| 319   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -97,7 +97,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-----------------------------+------+-------+------------+-----------+--------+
 |          Site Type          | Used | Fixed | Prohibited | Available |  Util% |
 +-----------------------------+------+-------+------------+-----------+--------+
-| Bonded IOB                  |  607 |     0 |          0 |       106 | 572.64 |
+| Bonded IOB                  |  614 |     0 |          0 |       106 | 579.25 |
 | Bonded IPADs                |    0 |     0 |          0 |        10 |   0.00 |
 | Bonded OPADs                |    0 |     0 |          0 |         4 |   0.00 |
 | PHY_CONTROL                 |    0 |     0 |          0 |         5 |   0.00 |
@@ -156,14 +156,14 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| IBUF     |  508 |                  IO |
-| FDRE     |  313 |        Flop & Latch |
-| LUT6     |  282 |                 LUT |
-| OBUF     |   99 |                  IO |
-| LUT3     |   90 |                 LUT |
-| LUT5     |   85 |                 LUT |
-| LUT4     |   61 |                 LUT |
-| LUT2     |   33 |                 LUT |
+| IBUF     |  509 |                  IO |
+| FDRE     |  319 |        Flop & Latch |
+| LUT6     |  286 |                 LUT |
+| OBUF     |  105 |                  IO |
+| LUT5     |   86 |                 LUT |
+| LUT3     |   83 |                 LUT |
+| LUT4     |   66 |                 LUT |
+| LUT2     |   34 |                 LUT |
 | LUT1     |   27 |                 LUT |
 | RAMD32   |   20 |  Distributed Memory |
 | CARRY4   |   13 |          CarryLogic |

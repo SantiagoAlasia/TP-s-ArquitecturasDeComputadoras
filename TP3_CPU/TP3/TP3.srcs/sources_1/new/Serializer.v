@@ -8,7 +8,7 @@
 //              TUI. Es el unico que escribe en la FIFO TX.
 //
 //  Un snapshot son 8 secciones, cada una: header + len_lo + len_hi + payload.
-//     sec 0 'S' : 1 palabra  {29'b0, flags}
+//     sec 0 'S' : 1 palabra  {18'b0, errores, 5'b0, flags}
 //     sec 1 'C' : 1 palabra  PC
 //     sec 2 'R' : 32 palabras (registros x0..x31)
 //     sec 3 'I' : latch IF/ID   (ceil(W/32) palabras, relleno de ceros)
@@ -42,6 +42,9 @@ module Serializer
     // Desde el Execution Controller
     input  wire                     i_dump_req,
     input  wire [2:0]               i_flags,
+    
+    // Desde el Error Controller
+    input  wire [5:0]               i_error_flags,
 
     // Estado del CPU
     input  wire [31:0]              i_cpu_pc,
@@ -85,15 +88,16 @@ module Serializer
     // Ancho de los contadores de palabra (cubre 32 palabras de registros y la memoria)
     localparam IW = (DMEM_AW + 1 > 6) ? (DMEM_AW + 1) : 6;
 
-    reg [2:0]      state, state_next;
-    reg [2:0]      sec,        sec_next;
-    reg [IW-1 : 0] word_idx,   word_idx_next;
-    reg [IW-1 : 0] words_left, words_left_next;
-    reg [1:0]      byte_idx,   byte_idx_next;
-    reg [31:0]     word,       word_next;
-    reg [1:0]      lat_cnt,    lat_cnt_next;
-    reg [2:0]      flags_r,    flags_next;
-    reg [DMEM_AW : 0] used_r,  used_next;
+    reg [2:0]      state,       state_next;
+    reg [2:0]      sec,         sec_next;
+    reg [IW-1 : 0] word_idx,    word_idx_next;
+    reg [IW-1 : 0] words_left,  words_left_next;
+    reg [1:0]      byte_idx,    byte_idx_next;
+    reg [31:0]     word,        word_next;
+    reg [1:0]      lat_cnt,     lat_cnt_next;
+    reg [2:0]      flags_r,     flags_next;
+    reg [5:0]      error_flags, error_flags_next;
+    reg [DMEM_AW : 0] used_r,   used_next;
     reg            done;
 
     // Latches extendidos con ceros hasta un multiplo de 32 bits
@@ -139,7 +143,7 @@ module Serializer
     always @(*)
     begin
         case (sec)
-            3'd0:    rd_mux = {29'd0, flags_r};
+            3'd0:    rd_mux = {18'd0, error_flags, 5'd0, flags_r};  
             3'd1:    rd_mux = i_cpu_pc;
             3'd2:    rd_mux = i_rf_data;
             3'd3:    rd_mux = pad_if_id [32 * word_idx +: 32];
@@ -205,53 +209,57 @@ module Serializer
     begin
         if (i_reset)
         begin
-            state      <= IDLE;
-            sec        <= 3'd0;
-            word_idx   <= {IW{1'b0}};
-            words_left <= {IW{1'b0}};
-            byte_idx   <= 2'd0;
-            word       <= 32'd0;
-            lat_cnt    <= 2'd0;
-            flags_r    <= 3'd0;
-            used_r     <= {(DMEM_AW + 1){1'b0}};
+            state       <= IDLE;
+            sec         <= 3'd0;
+            word_idx    <= {IW{1'b0}};
+            words_left  <= {IW{1'b0}};
+            byte_idx    <= 2'd0;
+            word        <= 32'd0;
+            lat_cnt     <= 2'd0;
+            flags_r     <= 3'd0;
+            error_flags <= 6'b0;
+            used_r      <= {(DMEM_AW + 1){1'b0}};
         end
         else
         begin
-            state      <= state_next;
-            sec        <= sec_next;
-            word_idx   <= word_idx_next;
-            words_left <= words_left_next;
-            byte_idx   <= byte_idx_next;
-            word       <= word_next;
-            lat_cnt    <= lat_cnt_next;
-            flags_r    <= flags_next;
-            used_r     <= used_next;
+            state       <= state_next;
+            sec         <= sec_next;
+            word_idx    <= word_idx_next;
+            words_left  <= words_left_next;
+            byte_idx    <= byte_idx_next;
+            word        <= word_next;
+            lat_cnt     <= lat_cnt_next;
+            flags_r     <= flags_next;
+            error_flags <= error_flags_next;
+            used_r      <= used_next;
         end
     end
 
     always @(*)
     begin
-        state_next      = state;
-        sec_next        = sec;
-        word_idx_next   = word_idx;
-        words_left_next = words_left;
-        byte_idx_next   = byte_idx;
-        word_next       = word;
-        lat_cnt_next    = lat_cnt;
-        flags_next      = flags_r;
-        used_next       = used_r;
-        done            = 1'b0;
+        state_next       = state;
+        sec_next         = sec;
+        word_idx_next    = word_idx;
+        words_left_next  = words_left;
+        byte_idx_next    = byte_idx;
+        word_next        = word;
+        lat_cnt_next     = lat_cnt;
+        flags_next       = flags_r;
+        error_flags_next = error_flags;
+        used_next        = used_r;
+        done             = 1'b0;
 
         case (state)
             IDLE:
                 begin
                     if (i_dump_req)
                     begin
-                        flags_next    = i_flags;             // Se capturan: la longitud de 'M' queda fija
-                        used_next     = i_mem_used_words;
-                        sec_next      = 3'd0;
-                        word_idx_next = {IW{1'b0}};
-                        state_next    = HDR;
+                        flags_next       = i_flags;             // Se capturan: la longitud de 'M' queda fija
+                        error_flags_next = i_error_flags;       // Se capturan los errores ocurridos 
+                        used_next        = i_mem_used_words;
+                        sec_next         = 3'd0;
+                        word_idx_next    = {IW{1'b0}};
+                        state_next       = HDR;
                     end
                 end
 

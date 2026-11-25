@@ -32,18 +32,23 @@ module Command_Decoder
     // Interfaz con la FIFO RX
     input  wire [NB_DATA - 1 : 0]  i_rx_data,
     input  wire                    i_rx_empty,
-    input  wire                    i_rx_done,     // o_done_read de la FIFO
+    input  wire                    i_rx_done,                // o_done_read de la FIFO
     output wire                    o_rx_read,
 
     // Hacia el Execution Controller
-    output wire                    o_cmd_prog,    // pulso: frenar y resetear CPU
-    output wire                    o_cmd_run,     // pulso
-    output wire                    o_cmd_step,    // pulso
+    output wire                    o_cmd_prog,               // pulso: frenar y resetear CPU
+    output wire                    o_cmd_run,                // pulso
+    output wire                    o_cmd_step,               // pulso
 
     // Hacia el Program Loader
-    output wire                    o_ld_valid,    // pulso por cada byte de programa
+    output wire                    o_ld_valid,               // pulso por cada byte de programa
     output wire [NB_DATA - 1 : 0]  o_ld_byte,
-    output wire                    o_prog_done   // pulso: se entrego el ultimo byte
+    output wire                    o_prog_done,              // pulso: se entrego el ultimo byte
+    
+    // Hacia el Error Controller
+    output wire                    o_error_unknown_cmd,       // flag: no se reconocio el comando enviado
+    output wire                    o_error_bad_len,           // flag: la longitud no es valida  N = 0 o N ≥ IMEM_DEPTH
+    output wire                    o_error_load_timeout             // flag: tiempo excedido
 );
 
     // Codigos de comando
@@ -104,6 +109,7 @@ module Command_Decoder
 
     // Salidas (combinacionales, pulsos de 1 ciclo)
     reg cmd_prog, cmd_run, cmd_step;
+    reg error_unknown_cmd, error_bad_len, error_load_timeout;
     reg ld_valid, prog_done;
 
     // Timeout entre bytes (solo activo durante la carga de un programa)
@@ -151,6 +157,10 @@ module Command_Decoder
         cmd_step  = 1'b0;
         ld_valid  = 1'b0;
         prog_done = 1'b0;
+        
+        error_unknown_cmd  = 1'b0;
+        error_bad_len      = 1'b0;
+        error_load_timeout = 1'b0;
 
         case (state)
             IDLE:
@@ -174,6 +184,7 @@ module Command_Decoder
                             state_next = EXEC;
                         default:
                             begin
+                                error_unknown_cmd = 1'b1;       // Comando no valido
                                 state_next = IDLE;
                             end
                     endcase
@@ -201,7 +212,8 @@ module Command_Decoder
                     begin
                         if (({rx_byte, len_lo} == 16'd0) || ({rx_byte, len_lo} >= IMEM_DEPTH))
                         begin
-                            state_next = IDLE;      // Longitud invalida (N=0 o N >= IMEM_DEPTH: debe quedar lugar para un HALT)
+                            error_bad_len = 1'b1;  // Longitud invalida (N=0 o N >= IMEM_DEPTH: debe quedar lugar para un HALT)
+                            state_next = IDLE;     
                         end
                         else
                         begin
@@ -232,15 +244,19 @@ module Command_Decoder
        // Timeout: aborta la carga y vuelve a esperar comandos
         if (timeout_hit)
         begin
+            error_load_timeout = 1'b1;
             state_next  = IDLE;
         end
     end
 
-    assign o_cmd_prog  = cmd_prog;
-    assign o_cmd_run   = cmd_run;
-    assign o_cmd_step  = cmd_step;
-    assign o_ld_valid  = ld_valid;
-    assign o_ld_byte   = rx_byte;
-    assign o_prog_done = prog_done;
+    assign o_cmd_prog           = cmd_prog;
+    assign o_cmd_run            = cmd_run;
+    assign o_cmd_step           = cmd_step;
+    assign o_ld_valid           = ld_valid;
+    assign o_ld_byte            = rx_byte;
+    assign o_error_unknown_cmd  = error_unknown_cmd; 
+    assign o_error_bad_len      = error_bad_len;
+    assign o_error_load_timeout = error_load_timeout;
+    assign o_prog_done          = prog_done;
 
 endmodule

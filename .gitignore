@@ -38,3 +38,6 @@ venv.bak/
 # Variables de entorno y secretos
 .env
 *.env
+
+# Salida de los tests con iverilog (TP3_CPU/run_tests.sh)
+TP3_CPU/build/

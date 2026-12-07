@@ -1,6 +1,6 @@
 ---
 title: Protocolo UART
-date: 2026-11-21
+date: 2026-11-28
 tags: [protocolo, uart, debug-unit]
 aliases: [Protocolo, Comandos, Tramas]
 ---
@@ -19,19 +19,19 @@ Define cómo se hablan la PC (la [TUI](09-tui.md)) y la Debug Unit. Lo implement
 
 ## Comandos (PC a FPGA)
 
-| Byte | Código | Argumentos                        | Efecto                                                       | Respuesta |
-| ---- | ------ | --------------------------------- | ------------------------------------------------------------ | --------- |
-| `p`  | `0x70` | `N_lo`, `N_hi`, luego `4·N` bytes | Frena y resetea el CPU y carga el programa (N instrucciones) |           |
-| `c`  | `0x63` | ninguno                           | Modo continuo: corre hasta HALT y drena el pipeline          | Snapshot  |
-| `s`  | `0x73` | ninguno                           | Un paso (un ciclo de clock)                                  | Snapshot  |
+| Byte | Código | Argumentos | Efecto | Respuesta |
+|---|---|---|---|---|
+| `p` | `0x70` | `N_lo`, `N_hi`, luego `4·N` bytes | Frena y resetea el CPU y carga el programa (N instrucciones) | Opcional: `K` |
+| `c` | `0x63` | ninguno | Modo continuo: corre hasta HALT y drena el pipeline | Snapshot |
+| `s` | `0x73` | ninguno | Un paso (un ciclo de clock) | Snapshot |
 
 Reglas:
 
 - `p` es **siempre válido**, incluso con el CPU corriendo. Es la salida de emergencia ante un bucle infinito.
-- Si llega un `c` o `s` y el CPU ya está en HALT (o el Loader está ocupado, por ejemplo con una carga incompleta), el Controller no lo habilita pero **igual responde con un snapshot**. Así la TUI nunca queda esperando.
-- Un byte desconocido en modo comando se ignora.
+- Si llega un `c` o `s` y el CPU ya está en HALT, no hay un programa cargado o el Loader está ocupado, el Controller no lo habilita pero **igual responde con un snapshot** (con el error correspondiente en la trama `S`). Así la TUI nunca queda esperando.
+- Un byte desconocido en modo comando se ignora (se informa como `UNKNOWN_CMD`).
 - `N` se cuenta en **instrucciones** (2 bytes), no en bytes, así nunca queda un múltiplo de 4 roto. Rango válido: 1 a `IMEM_DEPTH - 1` (hay que dejar lugar para al menos un HALT).
-- Si durante un `p` pasan más de 50 ms sin recibir un byte, el Decoder aborta y vuelve a esperar comandos. Lo mismo ocurre con una longitud inválida. En ambos casos el Loader queda esperando bytes (con `busy = 1`), así que `c` y `s` no ejecutan hasta el próximo `p` completo.
+- Si durante un `p` pasan más de 50 ms sin recibir un byte, el Decoder aborta y vuelve a esperar comandos. Lo mismo ocurre con una longitud inválida. En ambos casos se informa el error (`BAD_LEN` o `LOAD_TIMEOUT`) y el bit `prog_loaded` del Loader queda en 0, así que `c` y `s` no ejecutan hasta el próximo `p` completo.
 
 Ejemplo: cargar 2 instrucciones y ejecutar en continuo.
 
@@ -45,7 +45,7 @@ Formato de trama con longitud: `header` (1 byte) + `len_lo` + `len_hi` + `payloa
 
 | Header | Contenido | Palabras de 32 bits |
 |---|---|---|
-| `S` | Estado: flags en el byte bajo | 1 |
+| `S` | Estado: flags en el byte 0 y errores en el byte 1 | 1 |
 | `C` | PC | 1 |
 | `R` | Registros x0 a x31 | 32 |
 | `I` | Latch IF/ID | según su ancho |
@@ -64,7 +64,20 @@ Flags de la trama `S` (byte 0 del payload):
 | 1 | `0x02` | halted |
 | 2 | `0x04` | pipeline vacío |
 
-El Serializer manda `S` como una palabra completa (4 bytes); la TUI solo lee el primer byte.
+Errores de la trama `S` (byte 1 del payload, un bit por error, ver [Error Controller](14-error-controller.md)):
+
+| Bit | Nombre | Significado |
+|---|---|---|
+| 0 | `UNKNOWN_CMD` | Byte desconocido en modo comando |
+| 1 | `BAD_LEN` | Longitud de programa inválida (`N = 0` o `N >= IMEM_DEPTH`) |
+| 2 | `LOAD_TIMEOUT` | Timeout durante la carga de un programa |
+| 3 | `NO_PROGRAM` | `c` o `s` sin programa cargado |
+| 4 | `LOADER_BUSY` | `c` o `s` con el Loader ocupado |
+| 5 | `PROG_IN_DUMP` | `p` recibido durante un volcado |
+
+Cada error se informa **una sola vez**: en el primer snapshot posterior a que ocurre. Después la FPGA lo borra (los LEDs de la placa sí quedan encendidos). Un `c` o `s` rechazado igual produce un snapshot, así que el motivo llega en la respuesta que la TUI espera.
+
+El Serializer manda `S` como una palabra completa (4 bytes): byte 0 = flags, byte 1 = errores, bytes 2 y 3 en cero. La TUI lee los dos primeros bytes.
 
 ## Snapshot
 
@@ -78,11 +91,13 @@ Cada `c` o `s` produce un **snapshot**: las 8 secciones en este orden fijo.
 
 ## Reglas para la TUI
 
-- **No mandar ningún comando hasta recibir la trama `M`** del snapshot anterior. Si llegara un `p` durante el volcado, el Loader empezaría a borrar la memoria de datos mientras el Serializer la está leyendo.
+- **No mandar ningún comando hasta recibir la trama `M`** del snapshot anterior (implementado en la TUI). Si llegara un `p` durante el volcado, el Loader empezaría a borrar la memoria de datos mientras el Serializer la está leyendo.
+  - **Excepción:** `p` se permite mientras todavía no llegó ningún byte del snapshot (fase "esperando"), porque es la única salida si el programa no tiene HALT y `c` no termina nunca.
+  - **Timeouts de la TUI**, para que una trama perdida no la deje bloqueada: 3 s sin bytes durante un snapshot en curso, y 10 s sin ninguna respuesta a un `c` o `s`.
 - Parser con **resincronización**: si aparece un byte que no es un header válido mientras espera uno, lo descarta.
 
 ## Tamaño y duración de un snapshot
 
 Con los latches provisorios actuales: 24 B de headers y longitudes, 8 B de `S` y `C`, 128 B de `R` y 60 B de latches, o sea **220 B base** más `4 · mem_used_words`. A 115200 baudios (unos 87 µs por byte) son **~19 ms** la base, y cada palabra de memoria suma ~0,35 ms. Un paso completo tarda unos 20 ms.
 
-Related: [Command Decoder](04-command-decoder.md), [Serializer](07-serializer.md), [TUI](09-tui.md), [Registro de decisiones](10-decisiones.md)
+Related: [Command Decoder](04-command-decoder.md), [Serializer](07-serializer.md), [Error Controller](14-error-controller.md), [TUI](09-tui.md), [Registro de decisiones](10-decisiones.md)

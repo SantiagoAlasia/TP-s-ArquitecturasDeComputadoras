@@ -1,6 +1,6 @@
 ---
 title: Glosario
-date: 2026-11-21
+date: 2026-11-28
 tags: [glosario, terminos]
 aliases: [Términos, hwm, ABI]
 ---
@@ -53,5 +53,17 @@ Palabra de 32 bits que codifica la instrucción de parada. Propuesta: `ebreak`, 
 ## Byte Fetcher y Byte Pusher
 
 Mini-FSM de dos estados que manejan el handshake con las FIFOs (lectura y escritura respectivamente), manteniendo la señal hasta recibir `done`. Ver [Command Decoder](04-command-decoder.md) y [Serializer](07-serializer.md).
+
+## prog_loaded
+
+Bit del [Program Loader](05-program-loader.md): vale 1 cuando hay un programa completo en la memoria de programa. Se activa al terminar el `FILL` y se borra con `cmd_prog` y con el reset. El Controller no ejecuta si vale 0.
+
+## Error pendiente
+
+Error que ya ocurrió pero todavía no se informó a la TUI. Lo guarda `error_pending` en el [Error Controller](14-error-controller.md) y se borra cuando el Serializer lo captura en un dump. Es distinto de los LEDs, que persisten hasta el reset o `i_clear`.
+
+## Fase de la TUI
+
+Estado del bloqueo de comandos de la [TUI](09-tui.md): *libre*, *esperando* (se envió `c` o `s` y no llegó nada) o *recibiendo* (llegó la trama `S` y falta la `M`).
 
 Related: [Registro de decisiones](10-decisiones.md), [Arquitectura general](01-arquitectura.md)

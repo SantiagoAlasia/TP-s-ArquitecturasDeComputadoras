@@ -1,6 +1,6 @@
 ---
 title: Registro de decisiones
-date: 2026-11-21
+date: 2026-11-28
 tags: [decisiones, enunciado, diseno]
 aliases: [Decisiones, Log de decisiones, Respuestas al enunciado]
 ---
@@ -91,6 +91,18 @@ Limitaciones del `hwm`: si el programa inicializa `sp` en el tope de la memoria,
 | D35 | `Uart_Top` reescrito como núcleo UART (sin Interface ni ALU) | El original estaba atado a la ALU del TP anterior | Mantener el original y puentearlo |
 | D36 | `rx_pending`: el pulso `rx_done` se retiene hasta `o_done_write` | La FIFO solo muestrea `i_write` en `IDLE`; un pulso podía perderse | Pulso directo; rediseñar la FIFO |
 | D37 | Alimentador de TX de 3 estados con handshake, en lugar de `read_pulse` | Con el pulso por flanco, una lectura perdida trababa la transmisión | Mantener `read_pulse` |
-| D38 | El Decoder no tiene `o_nwords` ni `o_error`; el Controller usa solo `prog_ok = !ld_busy` | Menos señales entre bloques; una carga incompleta ya deja al Loader ocupado | Registro de "programa válido" con `nwords`; bit "programa cargado" en el Loader. Limitación: ver [Execution Controller](06-execution-controller.md) |
+| D38 | El Decoder no tiene `o_nwords`; el único `o_error` se reemplaza por un pulso por tipo (D43) | Menos señales entre bloques | Registro de "programa válido" con `nwords`. Superada por D39 (bit `prog_loaded`) |
 
-Related: [Arquitectura general](01-arquitectura.md), [Protocolo UART](02-protocolo-uart.md), [Program Loader](05-program-loader.md), [Execution Controller](06-execution-controller.md), [Módulos RTL](13-rtl-modulos.md), [Pendientes y riesgos](11-pendientes.md)
+## Errores, estado de la carga y TUI
+
+| ID | Decisión | Motivo | Alternativas descartadas |
+|---|---|---|---|
+| D39 | Bit `prog_loaded` en el Loader (se activa al terminar el `FILL`; se borra con `cmd_prog` y con el reset); `prog_ok = prog_loaded && !busy` | Evita ejecutar antes del primer `p` o tras una carga rechazada, y permite informar el motivo (`NO_PROGRAM`) | Inicializar la memoria con HALT (depende de la BRAM y no informa nada); que `busy` cumpla ese papel por rebote |
+| D40 | `Error_Controller` como **vector de bits** (un bit por error), sin FSM | Acumula con OR: varios errores en el mismo ciclo sin prioridad; cada LED es un tipo de error | Código numérico con FSM de dos estados (un solo lugar para el código; hay que decidir qué pasa con un segundo error) |
+| D41 | Los errores se informan en el **byte 1 de la trama `S`** del próximo dump | Sin trama nueva; no se intercala nada en un snapshot; un `c` o `s` rechazado igual produce dump | Trama `X` aparte, enviada por el Serializer cuando está libre |
+| D42 | Dos registros: `error_pending` (se borra al informar, con `i_dump_req`) y `error_leds` (persistente hasta reset o `i_clear`) | El error se informa una sola vez a la TUI, pero los LEDs no se apagan en el primer dump | Un único registro para ambos |
+| D43 | Cada bloque saca un pulso de 1 bit por tipo de error | Los bloques no conocen la numeración; la tabla vive en el Error Controller | Que cada bloque calcule un código |
+| D44 | La TUI **bloquea los comandos** hasta recibir `M`; `p` se permite mientras se espera el primer byte; timeouts de 3 s y 10 s (cierra D33) | `p` es la única salida de un programa sin HALT; una trama perdida no debe bloquear la TUI para siempre | Bloquear también `p`; sin timeouts |
+| D45 | Panel de errores (6) con contadores, borde rojo y `x` para borrar; layout con Programa a la izquierda y el resto apilado a la derecha | Los errores se ven sin leer el log; el historial se puede reiniciar | Mostrar los errores solo en el log |
+
+Related: [Arquitectura general](01-arquitectura.md), [Protocolo UART](02-protocolo-uart.md), [Program Loader](05-program-loader.md), [Execution Controller](06-execution-controller.md), [Módulos RTL](13-rtl-modulos.md), [Error Controller](14-error-controller.md), [Pendientes y riesgos](11-pendientes.md)

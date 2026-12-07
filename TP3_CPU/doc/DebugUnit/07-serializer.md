@@ -1,6 +1,6 @@
 ---
 title: Serializer
-date: 2026-11-21
+date: 2026-11-28
 tags: [fsm, serializer, snapshot, uart]
 aliases: [Byte Pusher, Snapshot, Dump]
 ---
@@ -15,7 +15,7 @@ Toma el estado congelado del CPU y lo convierte en tramas de bytes para la TUI. 
 
 | sec | Header | Palabras | Fuente de cada palabra |
 |---|---|---|---|
-| 0 | `S` | 1 | `{29'b0, pipe_empty, halted, running}` (flags capturados en `IDLE`) |
+| 0 | `S` | 1 | `{16'b0, 2'b0, errores[5:0], 5'b0, flags[2:0]}`: byte 0 = flags `{pipe_empty, halted, running}`, byte 1 = errores pendientes (ambos capturados en `IDLE`) |
 | 1 | `C` | 1 | `cpu_pc` |
 | 2 | `R` | 32 | `rf_data`, con `rf_addr = word_idx` |
 | 3 | `I` | NW | bus `latch_if_id`, palabra `word_idx` |
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Estado | Condición | Siguiente | Qué hace |
 |---|---|---|---|
-| `IDLE` | `dump_req` | `HDR` | Captura `flags_r` y `used_r` (= `mem_used_words`); `sec <= 0`, `word_idx <= 0` |
+| `IDLE` | `dump_req` | `HDR` | Captura `flags_r`, `error_r` (errores pendientes) y `used_r` (= `mem_used_words`); `sec <= 0`, `word_idx <= 0` |
 | `HDR` | `put_ack` | `LEN_LO` | Emite el header; carga `words_left` |
 | `LEN_LO` | `put_ack` | `LEN_HI` | Emite `(4 · words)[7:0]` |
 | `LEN_HI` | `put_ack`, `words > 0` | `FETCH` | Emite `(4 · words)[15:8]` |
@@ -85,6 +85,7 @@ No hace falta una FIFO TX grande. El snapshot sale a la velocidad de la UART y, 
 |---|---|---|
 | `dump_req` | in | Pulso del Controller |
 | `flags[2:0]`, `cpu_pc`, `mem_used_words` | in | Estado del CPU y del Controller |
+| `error_flags[NB_ERROR-1:0]` | in | Errores pendientes del [Error Controller](14-error-controller.md) |
 | `latch_if_id`, `latch_id_ex`, `latch_ex_mem`, `latch_mem_wb` | in | Buses planos, cada uno con su `pc` |
 | `rf_data`, `dm_data` | in | Datos de lectura de debug |
 | `tx_full`, `tx_done_write` | in | De la FIFO TX |
@@ -96,8 +97,8 @@ Parámetros: `W_IF_ID`, `W_ID_EX`, `W_EX_MEM`, `W_MEM_WB` (anchos en bits), `DME
 
 ## Reglas de interacción
 
-- **Captura en `IDLE`:** `flags_r` y `used_r` se guardan para que la longitud de `M` quede fija durante todo el snapshot. El resto se lee en vivo porque el CPU está congelado.
+- **Captura en `IDLE`:** `flags_r`, `error_r` y `used_r` se guardan para que la longitud de `M` y los errores informados queden fijos durante todo el snapshot. El Error Controller borra los pendientes en ese mismo ciclo (`i_dump_req`). El resto se lee en vivo porque el CPU está congelado.
 - **Respuestas `K` y `N` (opcionales):** solo pueden salir desde `IDLE`, porque un byte en medio de una trama rompería el parser de la TUI. Se recordarían con un flag `resp_pending`.
 - **Sin timeout:** si la UART TX no drena, el Serializer espera. Es un error de integración, no un caso de uso.
 
-Related: [Execution Controller](06-execution-controller.md), [Protocolo UART](02-protocolo-uart.md), [Contrato con el CPU](08-contrato-cpu.md), [UART core](03-uart-core.md)
+Related: [Execution Controller](06-execution-controller.md), [Error Controller](14-error-controller.md), [Protocolo UART](02-protocolo-uart.md), [Contrato con el CPU](08-contrato-cpu.md), [UART core](03-uart-core.md)

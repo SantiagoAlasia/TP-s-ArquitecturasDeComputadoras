@@ -1,6 +1,6 @@
 ---
 title: Program Loader
-date: 2026-11-21
+date: 2026-11-28
 tags: [fsm, loader, memoria]
 aliases: [Loader, CLEAR, FILL]
 ---
@@ -54,6 +54,22 @@ stateDiagram-v2
 
 Se dispara con el mismo `cmd_prog` y corre mientras llegan los bytes del programa.
 
+### Bit `prog_loaded`
+
+Un flop adicional que le dice al [Execution Controller](06-execution-controller.md) si hay un programa completo en memoria:
+
+- **Se activa** al terminar el `FILL` (última escritura de la memoria de programa).
+- **Se borra** con `cmd_prog` (empieza una carga) y con el reset. `cmd_prog` tiene prioridad sobre el fin del `FILL`.
+
+```verilog
+wire fill_done = (a_state == A_FILL) && (addr == IMEM_DEPTH - 1);
+always @(posedge i_clk)
+    if (i_reset || i_cmd_prog) prog_loaded <= 1'b0;
+    else if (fill_done)        prog_loaded <= 1'b1;
+```
+
+Con esto no se ejecuta nada antes del primer `p`, ni durante una carga, ni después de una carga rechazada o abortada, sin depender de cómo inicialice Vivado la memoria de programa.
+
 ## Señales
 
 | Señal | Dir | Descripción |
@@ -62,6 +78,7 @@ Se dispara con el mismo `cmd_prog` y corre mientras llegan los bytes del program
 | `imem_we`, `imem_addr`, `imem_data` | out | Puerto de escritura de la memoria de programa |
 | `dm_we`, `dm_addr`, `dm_data` | out | Puerto de escritura de la memoria de datos (nuevo; ver [contrato](08-contrato-cpu.md)) |
 | `busy` | out | 1 si cualquiera de las dos FSM no está en `IDLE` |
+| `o_prog_loaded` | out | 1 cuando hay un programa completo cargado (ver abajo) |
 
 Parámetros: `IMEM_DEPTH`, `DMEM_DEPTH`, `HALT_WORD`.
 
@@ -79,9 +96,9 @@ Casi todo el tiempo es esperar bytes de la UART.
 
 ## Reglas de interacción
 
-- **`busy` frena la ejecución.** El Controller usa `prog_ok = !busy`. Como el Decoder no informa cargas rechazadas o abortadas, `busy` también cumple ese papel: tras un `p` incompleto la FSM A queda en `COLLECT` esperando bytes, con `busy = 1`, hasta que llegue un `p` completo (o un nuevo `p`, que la reinicia).
+- **`prog_loaded` y `busy` gobiernan la ejecución.** El Controller usa `prog_ok = prog_loaded && !busy`. Tras un `p` incompleto la FSM A queda en `COLLECT` esperando bytes (con `busy = 1`) y `prog_loaded` sigue en 0, hasta que llegue un `p` completo (o un nuevo `p`, que la reinicia).
 - **Propiedad de los puertos.** Mientras `busy = 1`, los puertos de escritura de ambas memorias son de la Debug Unit (mux con prioridad a ella). Así una escritura pendiente del CPU no ensucia la memoria recién borrada.
-- **Carga abortada** (timeout o longitud inválida): el Loader queda en `COLLECT` con `busy = 1`, así que no se ejecuta. El siguiente `p` lo sobrescribe todo, incluido el `FILL`.
+- **Carga abortada** (timeout o longitud inválida): `prog_loaded` queda en 0 y el Loader en `COLLECT` con `busy = 1`, así que no se ejecuta. El siguiente `p` lo sobrescribe todo, incluido el `FILL`.
 - **Programa más corto que el anterior:** el `FILL` pisa lo que quedaba, así que no se ejecutan restos.
 
 ## Cambios que esto exige en otros bloques

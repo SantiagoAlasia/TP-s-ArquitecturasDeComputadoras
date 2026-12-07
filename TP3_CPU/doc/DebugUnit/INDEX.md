@@ -18,6 +18,7 @@ Documentación de diseño de la **Debug Unit** y la **TUI** del TP Final (pipeli
 - [Program Loader](05-program-loader.md): carga de la memoria de programa, relleno con HALT y borrado de la memoria de datos.
 - [Execution Controller](06-execution-controller.md): modos continuo y paso a paso, drenaje del pipeline, `cpu_en` y `cpu_rst`.
 - [Serializer](07-serializer.md): armado del snapshot y Byte Pusher hacia la FIFO TX.
+- [Error Controller](14-error-controller.md): manejo de las distintas señales de error y sistemas de visualizacion.
 - [Módulos RTL](13-rtl-modulos.md): jerarquía de `Debug_Unit_Top`, archivos, parámetros y flujo de ejemplo.
 - [Contrato con el CPU](08-contrato-cpu.md): señales a acordar.
 - [TUI](09-tui.md): diseño de la interfaz, atajos, paleta y cómo ejecutarla.
@@ -35,5 +36,6 @@ Documentación de diseño de la **Debug Unit** y la **TUI** del TP Final (pipeli
 | Execution Controller               | listo    | `Execution_Controller.v`               |
 | Serializer + Byte Pusher           | listo    | `Serializer.v`                         |
 | `Debug_Unit_Top` (módulo más alto) | listo    | `Debug_Unit.v`                         |
+| Error Controller                   | listo    | `Error_Controller.v`                   |
 | Contrato con el CPU                | borrador | falta acordar con el pipeline          |
 | TUI                                | listo    | `rvdebug/` (Python, Textual)           |

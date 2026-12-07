@@ -1,6 +1,6 @@
 ---
 title: TUI
-date: 2026-11-21
+date: 2026-11-28
 tags: [tui, textual, python, interfaz]
 aliases: [Interfaz, rvdebug, Textual]
 ---
@@ -14,16 +14,16 @@ Interfaz de terminal para operar la Debug Unit, al estilo de lazygit: **una sola
 ## Disposición
 
 ```
-┌─ 1 Programa ─────────┐┌─ 2 Registros ─────────────────────┐
-│                      ││  (4 columnas x 8)                 │
-│                      │├─ 3 Memoria de datos ──────────────┤
-│                      ││                                   │
-│  (alto completo,     │├─ 4 Pipeline (latches) ────────────┤
-│   sigue al PC)       ││                                   │
-│                      │├─ 5 Log UART ──────────────────────┤
-│                      ││                                   │
-└──────────────────────┘└───────────────────────────────────┘
- PAUSADO │ PC 0x0010 │ /dev/ttyUSB1 @ 115200 │ demo.asm      p Programa  c Continuo  s Paso ...
+┌─ 1 Programa ─────────┐┌─ 2 Registros ──────────────────────────────────┐
+│                      ││  (4 columnas x 8)                              │
+│                      │├─ 3 Memoria de datos ────────┬─ 6 Errores ──────┤
+│  (alto completo,     ││                             │                  │
+│   sigue al PC)       │├─ 4 Pipeline (latches) ──────┴──────────────────┤
+│                      ││                                                │
+│                      │├─ 5 Log UART ───────────────────────────────────┤
+│                      ││                                                │
+└──────────────────────┘└────────────────────────────────────────────────┘
+ PAUSADO ⚠ 1 error │ PC 0x0010 │ /dev/ttyUSB1 @ 115200 │ demo.asm      p Programa  c Continuo  s Paso ...
 ```
 
 | Panel | Contenido |
@@ -33,7 +33,38 @@ Interfaz de terminal para operar la Debug Unit, al estilo de lazygit: **una sola
 | 3 Memoria de datos | Solo el rango usado (`hwm`), 4 palabras por fila |
 | 4 Pipeline | Un bloque por latch con campos con nombre |
 | 5 Log UART | Bytes TX y RX, errores y avisos |
-| Barra | Estado (`PAUSADO`, `CORRIENDO`, `HALT`, `SIN CONEXIÓN`), PC, puerto, archivo; atajos a la derecha |
+| 6 Errores | Los 6 errores de la [trama `S`](02-protocolo-uart.md) con su contador (ver abajo) |
+| Barra | Estado (`PAUSADO`, `CORRIENDO`, `HALT`, `SIN CONEXIÓN`, `SIN RESPUESTA`), indicador de espera, errores, PC, puerto, archivo; atajos a la derecha |
+
+## Panel de errores
+
+Una línea por error, en el mismo orden de bits que el [Error Controller](14-error-controller.md) (tabla `ERRORS` en `protocol.py`):
+
+| Marca | Significado |
+|---|---|
+| `●` (rojo) | Informado en el **último snapshot** |
+| `○` (ámbar) | Informado antes (historial) |
+| `○` (gris) | Nunca informado |
+
+- Cada línea lleva un **contador** (`x2`): cuántos snapshots informaron ese error.
+- El **borde del panel se pone rojo** cuando el último snapshot informó errores, y abajo muestra el total (`3 informados`).
+- Cada error nuevo también se escribe en el log con su descripción, y la barra de estado muestra `⚠ n error(es)`.
+- `x` borra el historial de la TUI. La FPGA ya borró los pendientes al informarlos; los LEDs de la placa son aparte.
+
+## Bloqueo de comandos
+
+La TUI no envía un comando hasta recibir la trama `M` del snapshot anterior (regla del [protocolo](02-protocolo-uart.md)), porque un `p` durante el volcado haría que el Loader borre la memoria de datos mientras se la lee.
+
+| Fase | Cuándo | Se permite |
+|---|---|---|
+| libre | Sin snapshot en curso | Todo |
+| esperando | Se envió `c` o `s` y no llegó ningún byte | Solo `p` |
+| recibiendo | Llegó la trama `S`, falta la `M` | Nada, ni `p` |
+
+- **`p` se permite al esperar** porque es la única salida si el programa no tiene HALT: `c` nunca terminaría y la `M` no llegaría. Enviar `p` en esa fase aborta la ejecución y deja de esperar el snapshot.
+- Un comando bloqueado **no se envía**; se escribe un aviso en el log (como mucho uno cada 0,5 s).
+- **Timeouts**, para que una trama perdida no deje la TUI bloqueada (constantes al inicio de `DebugApp`): `SNAPSHOT_STALL_S` = 3 s sin bytes durante un snapshot, y `RESPONSE_TIMEOUT_S` = 10 s sin respuesta a un `c` o `s` (el estado pasa a `SIN RESPUESTA`).
+- La barra de estado muestra `⏳ esperando` o `⏳ recibiendo` mientras dure el bloqueo.
 
 ## Atajos
 
@@ -42,9 +73,10 @@ Interfaz de terminal para operar la Debug Unit, al estilo de lazygit: **una sola
 | `p` | Abrir el buscador de `.asm` y programar |
 | `c` | Modo continuo |
 | `s` | Un paso |
-| `Tab` o `1` a `5` | Cambiar de panel |
+| `Tab` o `1` a `6` | Cambiar de panel |
 | `a` | Alternar nombres de registros (`x` o ABI; ver [Glosario](12-glosario.md)) |
 | `l` | Mostrar u ocultar el log |
+| `x` | Borrar el historial de errores |
 | `q` | Salir |
 
 ## Cargar un programa
@@ -55,8 +87,8 @@ Interfaz de terminal para operar la Debug Unit, al estilo de lazygit: **una sola
 
 | Archivo | Rol |
 |---|---|
-| `tui.py` | Aplicación Textual: paneles, atajos, buscador, tema |
-| `protocol.py` | Constantes del [protocolo](02-protocolo-uart.md), parser de tramas con resincronización, tabla `LATCHES` |
+| `tui.py` | Aplicación Textual: paneles, atajos, buscador, tema, bloqueo de comandos, panel de errores |
+| `protocol.py` | Constantes del [protocolo](02-protocolo-uart.md), parser de tramas con resincronización, tabla `LATCHES`, tabla `ERRORS` y `decode_status` |
 | `link.py` | Hilo lector del puerto serie y envío de comandos |
 | `assembler.py` | Gancho del ensamblador (`assemble`, `AssemblerError`) |
 | `requirements.txt` | `textual`, `pyserial` |
@@ -75,7 +107,7 @@ Inspirada en Posting.
 | Errores, HALT | `#ff5f87` |
 | Texto atenuado | `#857e8d` |
 
-Las constantes están al principio de `tui.py`; el bloque `CSS` repite algunas como valores literales, así que un cambio de color hay que hacerlo en ambos lados. Necesita una terminal de 24 bits de color y unas **120 columnas** como mínimo.
+Las constantes están al principio de `tui.py`; el bloque `CSS` repite algunas como valores literales, así que un cambio de color hay que hacerlo en ambos lados. Necesita una terminal de 24 bits de color y unas **125 columnas** como mínimo (con menos, la memoria se parte en dos líneas y el final de la barra de estado se recorta).
 
 ## Cómo ejecutarla
 
@@ -94,6 +126,6 @@ Se eligió un venv y no Docker: el acceso al puerto serie en un contenedor es in
 
 - Las direcciones del panel Programa son una **heurística** (1 instrucción = 4 bytes). Si el ensamblador expande pseudoinstrucciones se desfasan; lo correcto es que el ensamblador devuelva el mapa dirección a línea.
 - Los campos de los latches en `LATCHES` son **provisorios** hasta que el pipeline defina los suyos.
-- **Falta** bloquear el envío de comandos hasta recibir la trama `M` del snapshot anterior (ver [Protocolo UART](02-protocolo-uart.md)).
+- Si se agregan errores (fase 2), hay que extender `ERRORS` en `protocol.py` y revisar el alto del panel (hoy entran 6 más la leyenda).
 
-Related: [Protocolo UART](02-protocolo-uart.md), [Contrato con el CPU](08-contrato-cpu.md), [Pendientes y riesgos](11-pendientes.md)
+Related: [Protocolo UART](02-protocolo-uart.md), [Error Controller](14-error-controller.md), [Contrato con el CPU](08-contrato-cpu.md), [Pendientes y riesgos](11-pendientes.md)

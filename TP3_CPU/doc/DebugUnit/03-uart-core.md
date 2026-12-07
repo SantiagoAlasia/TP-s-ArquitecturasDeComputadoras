@@ -10,7 +10,7 @@ aliases: [UART, FIFO, Uart_Top]
 Up: [Índice](INDEX.md)
 
 Se reaprovecha la UART desarrollada en el TP anterior (ALU por UART).
-
+10-decisiones
 ## Qué se reutiliza y qué se reemplaza
 
 | Módulo | Estado | Nota |

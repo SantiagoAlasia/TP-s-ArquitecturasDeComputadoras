@@ -239,6 +239,7 @@ module Debug_Unit_Top
         .i_clk                   (i_clk),
         .i_reset                 (i_reset),
         .i_clear                 (i_clear),
+        .i_dump_req              (dump_req),
         .i_error_unknown_cmd     (error_unknown_cmd),
         .i_error_bad_len         (error_bad_len),
         .i_error_load_timeout    (error_load_timeout),

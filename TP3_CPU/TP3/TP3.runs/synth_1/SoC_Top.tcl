@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/Debug_Unit_Top.tcl"
+  variable script "/home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/SoC_Top.tcl"
   variable category "vivado_synth"
 }
 
@@ -63,8 +63,10 @@ create_project -in_memory -part xc7a35tcpg236-1
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
+set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
 set_property webtalk.parent_dir /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.cache/wt [current_project]
 set_property parent.project_path /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.xpr [current_project]
+set_property XPM_LIBRARIES XPM_CDC [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property ip_output_repo /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.cache/ip [current_project]
@@ -83,7 +85,30 @@ read_verilog -library xil_defaultlib {
   /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Execution_Controller.v
   /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Serializer.v
   /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Error_Controller.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/ID_EX.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Control_Unit.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Register_File.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Execute.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/IF_ID.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Memory_Access.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/ALU_Control.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Instruction_Memory.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Instruction_Fetch.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Registro.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Immediate_Generator.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/MEM_WB.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/EX_MEM.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Data_Memory.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Instruction_Decode.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Pipeline.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/ALU_Core.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/SoC_Top.v
 }
+read_ip -quiet /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
+set_property used_in_implementation false [get_files -all /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_board.xdc]
+set_property used_in_implementation false [get_files -all /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.gen/sources_1/ip/clk_wiz_0/clk_wiz_0.xdc]
+set_property used_in_implementation false [get_files -all /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_ooc.xdc]
+
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
 # stitched into the results of this synthesis run. Any black boxes in the
@@ -93,11 +118,14 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
+read_xdc /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/constrs_1/new/SoC_Const.xdc
+set_property used_in_implementation false [get_files /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/constrs_1/new/SoC_Const.xdc]
+
 set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top Debug_Unit_Top -part xc7a35tcpg236-1
+synth_design -top SoC_Top -part xc7a35tcpg236-1
 OPTRACE "synth_design" END { }
 if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
  send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
@@ -107,10 +135,10 @@ if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
 OPTRACE "write_checkpoint" START { CHECKPOINT }
 # disable binary constraint mode for synth run checkpoints
 set_param constraints.enableBinaryConstraints false
-write_checkpoint -force -noxdef Debug_Unit_Top.dcp
+write_checkpoint -force -noxdef SoC_Top.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-generate_parallel_reports -reports { "report_utilization -file Debug_Unit_Top_utilization_synth.rpt -pb Debug_Unit_Top_utilization_synth.pb"  } 
+generate_parallel_reports -reports { "report_utilization -file SoC_Top_utilization_synth.rpt -pb SoC_Top_utilization_synth.pb"  } 
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]

@@ -7,4 +7,4 @@
 # Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 #
 
-vivado -log Debug_Unit_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Debug_Unit_Top.tcl
+vivado -log SoC_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source SoC_Top.tcl

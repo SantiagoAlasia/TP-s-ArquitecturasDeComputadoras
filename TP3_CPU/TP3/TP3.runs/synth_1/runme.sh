@@ -37,4 +37,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log Debug_Unit_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Debug_Unit_Top.tcl
+EAStep vivado -log SoC_Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source SoC_Top.tcl

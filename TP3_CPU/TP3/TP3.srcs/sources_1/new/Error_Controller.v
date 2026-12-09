@@ -57,6 +57,6 @@ module Error_Controller
     end
     
     assign o_leds = error_leds;
-    assign o_error_flag = error_pending;
+    assign o_error_flags = error_pending;
     
 endmodule

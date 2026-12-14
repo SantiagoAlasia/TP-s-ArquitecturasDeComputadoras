@@ -4,27 +4,6 @@
 // Module Name: SoC_Top
 // Project Name: TP3
 // Description: Modulo mas alto del sistema: une la Debug Unit con el Pipeline. Ademas, agrega el Clock Wizard.
-//
-//  PASO 1 (integracion): solo se conecta lo que el Pipeline ya expone.
-//
-//   Debug Unit                         Pipeline
-//   o_cpu_en ........................ i_enable
-//   o_cpu_rst ....................... i_reset
-//   o_imem_we / addr / data ......... i_imem_write_enable / address / data
-//   o_rf_addr ....................... i_debug_register
-//   i_rf_data ....................... o_debug_register_data
-//   o_dm_rd_addr .................... i_debug_memory_address
-//   i_dm_rd_data .................... o_debug_memory_data
-//   i_halt_seen ..................... o_halt
-//
-//  Todavia NO conectado (se agrega en el paso 2; mientras tanto va en cero):
-//   - i_cpu_pc, i_mem_used_words y los 4 buses de latches  -> secciones C, I, D, E, W, M
-//   - o_dm_we / o_dm_wr_addr / o_dm_wr_data (CLEAR de la memoria de datos): el
-//     Pipeline no tiene puerto de escritura de debug en la memoria de datos.
-//
-//  Sobre el HALT: o_halt sube cuando HALT llega a WB, o sea que el pipeline ya esta
-//  vacio (las instrucciones anteriores ya escribieron sus registros) y se mantiene
-//  en alto. Por eso DRAIN = 1: el Controller solo deja un ciclo habilitado mas.
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 module SoC_Top
@@ -45,10 +24,10 @@ module SoC_Top
     parameter NB_ERROR     = 6,
     
     // Anchos de los buses de latches de la Debug Unit
-    parameter W_IF_ID      = 64,
-    parameter W_ID_EX      = 133,
-    parameter W_EX_MEM     = 101,
-    parameter W_MEM_WB     = 101
+    parameter W_IF_ID      = 65,
+    parameter W_ID_EX      = 134,
+    parameter W_EX_MEM     = 102,
+    parameter W_MEM_WB     = 102
     
 )
 (
@@ -75,6 +54,15 @@ module SoC_Top
     wire [NB_DMEM_ADDR - 1 : 0] dm_rd_addr;
     wire [31 : 0]               dm_rd_data;
     wire                        halt;
+    wire                        dm_wr_en;
+    wire [NB_DMEM_ADDR - 1 : 0] dm_wr_addr;
+    wire [31 : 0]               dm_wr_data;
+    wire [31 : 0]               cpu_pc;
+    wire [NB_DMEM_ADDR : 0]     mem_used_words;
+    wire [W_IF_ID  - 1 : 0]     latch_if_id;
+    wire [W_ID_EX  - 1 : 0]     latch_id_ex;
+    wire [W_EX_MEM - 1 : 0]     latch_ex_mem;
+    wire [W_MEM_WB - 1 : 0]     latch_mem_wb;
 
     // Instancia del Clocking Wizard
     clk_wiz_0 generador_reloj (
@@ -115,10 +103,10 @@ module SoC_Top
         .o_imem_addr       (imem_addr),
         .o_imem_data       (imem_data),
 
-        // Escritura de la memoria de datos (CLEAR): sin conectar todavia (paso 2)
-        .o_dm_we           (),
-        .o_dm_wr_addr      (),
-        .o_dm_wr_data      (),
+        // Escritura de la memoria de datos (CLEAR)
+        .o_dm_we           (dm_wr_en),
+        .o_dm_wr_addr      (dm_wr_addr),
+        .o_dm_wr_data      (dm_wr_data),
 
         // Lectura de debug
         .o_rf_addr         (rf_addr),
@@ -126,13 +114,13 @@ module SoC_Top
         .o_dm_rd_addr      (dm_rd_addr),
         .i_dm_rd_data      (dm_rd_data),
 
-        // Estado del CPU: sin conectar todavia (paso 2)
-        .i_cpu_pc          (32'd0),
-        .i_mem_used_words  ({(NB_DMEM_ADDR + 1){1'b0}}),
-        .i_latch_if_id     ({W_IF_ID{1'b0}}),
-        .i_latch_id_ex     ({W_ID_EX{1'b0}}),
-        .i_latch_ex_mem    ({W_EX_MEM{1'b0}}),
-        .i_latch_mem_wb    ({W_MEM_WB{1'b0}}),
+        // Estado del CPU
+        .i_cpu_pc          (cpu_pc),
+        .i_mem_used_words  (mem_used_words),
+        .i_latch_if_id     (latch_if_id),
+        .i_latch_id_ex     (latch_id_ex),
+        .i_latch_ex_mem    (latch_ex_mem),
+        .i_latch_mem_wb    (latch_mem_wb),
 
         // Errores
         .i_clear           (i_clear),
@@ -152,10 +140,18 @@ module SoC_Top
         .i_imem_write_data      (imem_data),
         .i_debug_register       (rf_addr),
         .i_debug_memory_address (dm_rd_addr),
+        .i_debug_memory_write_enable  (dm_wr_en),
+        .i_debug_memory_write_address (dm_wr_addr),
+        .i_debug_memory_write_data    (dm_wr_data),
         .o_debug_register_data  (rf_data),
         .o_debug_memory_data    (dm_rd_data),
+        .o_pc                   (cpu_pc),
+        .o_mem_used_words       (mem_used_words),
+        .o_latch_if_id          (latch_if_id),
+        .o_latch_id_ex          (latch_id_ex),
+        .o_latch_ex_mem         (latch_ex_mem),
+        .o_latch_mem_wb         (latch_mem_wb),
         .o_halt                 (halt)
     );
 
 endmodule
-

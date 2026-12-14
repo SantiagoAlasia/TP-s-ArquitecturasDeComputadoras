@@ -20,6 +20,10 @@ module Data_Memory
     input  wire [NB_ADDR - 1 : 0]     i_address,
     input  wire [NB_DATA - 1 : 0]     i_write_data,
     input  wire [NB_ADDR - 1 : 0]     i_debug_address,
+    // Escritura de debug (CLEAR de la Debug Unit): tiene prioridad sobre la del CPU
+    input  wire                       i_debug_write_enable,
+    input  wire [NB_ADDR - 1 : 0]     i_debug_write_address,
+    input  wire [NB_DATA - 1 : 0]     i_debug_write_data,
 
     output wire [NB_DATA - 1 : 0]     o_read_data,
     output wire [NB_DATA - 1 : 0]     o_debug_data
@@ -38,13 +42,19 @@ module Data_Memory
             mem[i] = {NB_DATA{1'b0}};
     end
 
+    // Un solo puerto de escritura: la Debug Unit (palabra completa) tiene prioridad sobre el CPU
+    wire                       write_enable  = i_debug_write_enable | i_write_enable;
+    wire [NB_ADDR - 1 : 0]     write_address = i_debug_write_enable ? i_debug_write_address : i_address;
+    wire [NB_DATA - 1 : 0]     write_data    = i_debug_write_enable ? i_debug_write_data    : i_write_data;
+    wire [N_BYTES - 1 : 0]     write_bytes   = i_debug_write_enable ? {N_BYTES{1'b1}}       : i_byte_enable;
+
     always @(posedge clk)
     begin
-        if (i_write_enable)
+        if (write_enable)
         begin
             for (i = 0; i < N_BYTES; i = i + 1)
-                if (i_byte_enable[i])
-                    mem[i_address][i * NB_BYTE +: NB_BYTE] <= i_write_data[i * NB_BYTE +: NB_BYTE];
+                if (write_bytes[i])
+                    mem[write_address][i * NB_BYTE +: NB_BYTE] <= write_data[i * NB_BYTE +: NB_BYTE];
         end
     end
 

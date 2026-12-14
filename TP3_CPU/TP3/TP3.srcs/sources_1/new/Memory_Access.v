@@ -19,6 +19,9 @@ module Memory_Access
     input  wire [31 : 0]          i_store_data,
     input  wire [2  : 0]          i_funct3,
     input  wire [NB_ADDR - 1 : 0] i_debug_address,
+    input  wire                   i_debug_write_enable,     // CLEAR de la Debug Unit
+    input  wire [NB_ADDR - 1 : 0] i_debug_write_address,
+    input  wire [31 : 0]          i_debug_write_data,
 
     output wire [31 : 0]          o_load_data,
     output wire [31 : 0]          o_debug_data
@@ -78,14 +81,17 @@ module Memory_Access
         .NB_DATA (32),
         .NB_ADDR (NB_ADDR)
     ) data_memory_inst (
-        .clk             (clk),
-        .i_write_enable  (i_write_enable),
-        .i_byte_enable   (byte_enable),
-        .i_address       (word_address),
-        .i_write_data    (store_word),
-        .i_debug_address (i_debug_address),
-        .o_read_data     (read_word),
-        .o_debug_data    (o_debug_data)
+        .clk                   (clk),
+        .i_write_enable        (i_write_enable),
+        .i_byte_enable         (byte_enable),
+        .i_address             (word_address),
+        .i_write_data          (store_word),
+        .i_debug_address       (i_debug_address),
+        .i_debug_write_enable  (i_debug_write_enable),
+        .i_debug_write_address (i_debug_write_address),
+        .i_debug_write_data    (i_debug_write_data),
+        .o_read_data           (read_word),
+        .o_debug_data          (o_debug_data)
     );
 
     assign o_load_data = load_data;

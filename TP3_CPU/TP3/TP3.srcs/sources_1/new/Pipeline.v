@@ -22,9 +22,18 @@ module Pipeline
     input  wire [31 : 0]               i_imem_write_data,
     input  wire [4  : 0]               i_debug_register,         // Lectura de registros (Debug Unit)
     input  wire [NB_DMEM_ADDR - 1 : 0] i_debug_memory_address,   // Lectura de memoria de datos (Debug Unit)
+    input  wire                        i_debug_memory_write_enable,   // Escritura de memoria de datos (CLEAR, Debug Unit)
+    input  wire [NB_DMEM_ADDR - 1 : 0] i_debug_memory_write_address,
+    input  wire [31 : 0]               i_debug_memory_write_data,
 
     output wire [31 : 0]               o_debug_register_data,
     output wire [31 : 0]               o_debug_memory_data,
+    output wire [31 : 0]               o_pc,                     // PC de busqueda
+    output wire [NB_DMEM_ADDR : 0]     o_mem_used_words,         // 0 = sin stores; palabra mas alta escrita + 1
+    output wire [64 : 0]               o_latch_if_id,            // {valid, instruccion, pc}
+    output wire [133 : 0]              o_latch_id_ex,            // {valid, rd, inmediato, rs2v, rs1v, pc}
+    output wire [101 : 0]              o_latch_ex_mem,           // {valid, rd, dato_store, resultado, pc}
+    output wire [101 : 0]              o_latch_mem_wb,           // {valid, rd, dato_load, resultado, pc}
     output wire                        o_halt                    // HALT llego a WB: pipeline vacio
 );
     wire [31 : 0] if_pc;
@@ -253,6 +262,9 @@ module Pipeline
         .i_store_data    (ex_mem_store_data),
         .i_funct3        (ex_mem_funct3),
         .i_debug_address (i_debug_memory_address),
+        .i_debug_write_enable  (i_debug_memory_write_enable),
+        .i_debug_write_address (i_debug_memory_write_address),
+        .i_debug_write_data    (i_debug_memory_write_data),
         .o_load_data     (mem_load_data),
         .o_debug_data    (o_debug_memory_data)
     );
@@ -278,5 +290,32 @@ module Pipeline
         .o_mem_to_reg (mem_wb_mem_to_reg),
         .o_halt       (mem_wb_halt)
     );
+
+    //------------------------------------------------------------------
+    // Debug Unit: PC, buses de latches y memoria usada
+    //------------------------------------------------------------------
+    // Cada bus lleva el pc en los bits bajos y valid en el bit mas alto.
+    // El orden de los campos debe coincidir con la tabla LATCHES de la TUI.
+    assign o_pc            = if_pc;
+    assign o_latch_if_id   = {if_id_valid,  if_id_instruction,                                        if_id_pc};
+    assign o_latch_id_ex   = {id_ex_valid,  id_ex_rd, id_ex_immediate, id_ex_read_data_2, id_ex_read_data_1, id_ex_pc};
+    assign o_latch_ex_mem  = {ex_mem_valid, ex_mem_rd, ex_mem_store_data, ex_mem_result,              ex_mem_pc};
+    assign o_latch_mem_wb  = {mem_wb_valid, mem_wb_rd, mem_wb_load_data,  mem_wb_result,              mem_wb_pc};
+
+    // Memoria usada (high-water mark): solo cuentan los stores del CPU, no las
+    // escrituras de debug (el CLEAR de la Debug Unit). Se reinicia con i_reset.
+    wire                    store_fire  = i_enable && ex_mem_mem_write;    // misma condicion que la escritura en Memory_Access
+    wire [NB_DMEM_ADDR : 0] store_words = {1'b0, ex_mem_result[NB_DMEM_ADDR + 1 : 2]} + 1'b1;
+    reg  [NB_DMEM_ADDR : 0] mem_used_words;
+
+    always @(posedge clk)
+    begin
+        if (i_reset)
+            mem_used_words <= {(NB_DMEM_ADDR + 1){1'b0}};
+        else if (store_fire && store_words > mem_used_words)
+            mem_used_words <= store_words;
+    end
+
+    assign o_mem_used_words = mem_used_words;
 
 endmodule

@@ -14,7 +14,7 @@ module Pipeline
     parameter NB_DMEM_ADDR = 8
 )
 (
-    input  wire                        clk,
+    input  wire                        i_clk,
     input  wire                        i_reset,
     input  wire                        i_enable,                 // Avance del pipeline (Debug Unit)
     input  wire                        i_imem_write_enable,      // Carga de programa por UART
@@ -113,7 +113,7 @@ module Pipeline
     Instruction_Fetch #(
         .NB_ADDR (NB_IMEM_ADDR)
     ) instruction_fetch_inst (
-        .clk                  (clk),
+        .clk                  (i_clk),
         .i_reset              (i_reset),
         .i_enable             (i_enable),
         .i_hold               (id_halt),
@@ -127,7 +127,7 @@ module Pipeline
     );
 
     IF_ID if_id_inst (
-        .clk           (clk),
+        .clk           (i_clk),
         .i_reset       (i_reset),
         .i_enable      (i_enable),
         .i_flush       (ex_branch_taken),
@@ -140,7 +140,7 @@ module Pipeline
     );
 
     Instruction_Decode instruction_decode_inst (
-        .clk               (clk),
+        .clk               (i_clk),
         .i_reset           (i_reset),
         .i_instruction     (if_id_instruction),
         .i_write_enable    (i_enable && mem_wb_reg_write),
@@ -167,7 +167,7 @@ module Pipeline
     );
 
     ID_EX id_ex_inst (
-        .clk               (clk),
+        .clk               (i_clk),
         .i_reset           (i_reset),
         .i_enable          (i_enable),
         .i_flush           (ex_branch_taken),
@@ -228,7 +228,7 @@ module Pipeline
     );
 
     EX_MEM ex_mem_inst (
-        .clk          (clk),
+        .clk          (i_clk),
         .i_reset      (i_reset),
         .i_enable     (i_enable),
         .i_pc         (id_ex_pc),
@@ -256,7 +256,7 @@ module Pipeline
     Memory_Access #(
         .NB_ADDR (NB_DMEM_ADDR)
     ) memory_access_inst (
-        .clk             (clk),
+        .clk             (i_clk),
         .i_write_enable  (i_enable && ex_mem_mem_write),
         .i_address       (ex_mem_result),
         .i_store_data    (ex_mem_store_data),
@@ -270,7 +270,7 @@ module Pipeline
     );
 
     MEM_WB mem_wb_inst (
-        .clk          (clk),
+        .clk          (i_clk),
         .i_reset      (i_reset),
         .i_enable     (i_enable),
         .i_pc         (ex_mem_pc),
@@ -308,7 +308,7 @@ module Pipeline
     wire [NB_DMEM_ADDR : 0] store_words = {1'b0, ex_mem_result[NB_DMEM_ADDR + 1 : 2]} + 1'b1;
     reg  [NB_DMEM_ADDR : 0] mem_used_words;
 
-    always @(posedge clk)
+    always @(posedge i_clk)
     begin
         if (i_reset)
             mem_used_words <= {(NB_DMEM_ADDR + 1){1'b0}};

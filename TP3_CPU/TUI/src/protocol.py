@@ -50,18 +50,22 @@ def decode_status(payload: bytes) -> tuple[int, int]:
 
 
 # ---------------------------------------------------------------------------
-# Campos de cada latch: (nombre, bit_inicial, ancho).
-# PLACEHOLDER: ajustar cuando el pipeline defina sus latches. Mientras cada
-# latch incluya "pc" la TUI puede marcar en que etapa esta cada instruccion.
+# Campos de cada latch: (nombre, bit_inicial, ancho). Layout real de Pipeline.v:
+# el pc va siempre en los bits bajos y valid en el bit mas alto (valid = 0 es una
+# burbuja). El orden debe coincidir con los o_latch_* de Pipeline.v.
+#   IF/ID  (65)  : {valid, instruccion, pc}
+#   ID/EX  (134) : {valid, rd, inmediato, rs2v, rs1v, pc}
+#   EX/MEM (102) : {valid, rd, dato_store, resultado, pc}
+#   MEM/WB (102) : {valid, rd, dato_load, resultado, pc}
 # ---------------------------------------------------------------------------
 LATCHES = {
-    "I": ("IF/ID",  [("pc", 0, 32), ("instr", 32, 32)]),
+    "I": ("IF/ID",  [("pc", 0, 32), ("instr", 32, 32), ("valid", 64, 1)]),
     "D": ("ID/EX",  [("pc", 0, 32), ("rs1v", 32, 32), ("rs2v", 64, 32),
-                     ("imm", 96, 32), ("rd", 128, 5)]),
+                     ("imm", 96, 32), ("rd", 128, 5), ("valid", 133, 1)]),
     "E": ("EX/MEM", [("pc", 0, 32), ("alu", 32, 32), ("wdata", 64, 32),
-                     ("rd", 96, 5)]),
+                     ("rd", 96, 5), ("valid", 101, 1)]),
     "W": ("MEM/WB", [("pc", 0, 32), ("alu", 32, 32), ("rdata", 64, 32),
-                     ("rd", 96, 5)]),
+                     ("rd", 96, 5), ("valid", 101, 1)]),
 }
 
 

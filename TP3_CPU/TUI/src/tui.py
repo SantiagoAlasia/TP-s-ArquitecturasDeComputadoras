@@ -176,9 +176,9 @@ class DebugApp(App):
         Binding("1", "focus_panel('prog')", show=False),
         Binding("2", "focus_panel('regs')", show=False),
         Binding("3", "focus_panel('mem')", show=False),
-        Binding("4", "focus_panel('pipe')", show=False),
-        Binding("5", "focus_panel('log')", show=False),
-        Binding("6", "focus_panel('errors')", show=False),
+        Binding("5", "focus_panel('pipe')", show=False),
+        Binding("6", "focus_panel('log')", show=False),
+        Binding("4", "focus_panel('errors')", show=False),
     ]
 
     def __init__(self, port: str | None, baud: int, asm: Path | None, imem_depth: int = 256):
@@ -221,15 +221,15 @@ class DebugApp(App):
                 yield Panel("2 Registros", id="regs")
                 with Horizontal(id="mid"):
                     yield Panel("3 Memoria de datos", id="mem")
-                    yield Panel("6 Errores", id="errors")
-                yield Panel("4 Pipeline (latches)", id="pipe")
+                    yield Panel("4 Errores", id="errors")
+                yield Panel("5 Pipeline (latches)", id="pipe")
                 yield RichLog(id="log", markup=False, wrap=False)
         with Horizontal(id="bar"):
             yield Static(id="status")
             yield Static(id="keys")
 
     def on_mount(self) -> None:
-        self.query_one("#log", RichLog).border_title = "5 Log UART"
+        self.query_one("#log", RichLog).border_title = "6 Log UART"
         self.query_one("#prog").focus()
         self.render_keys()
         self.set_interval(0.25, self._check_timeouts)
@@ -478,9 +478,11 @@ class DebugApp(App):
         if self.latches:
             stages[self.pc] = "IF"
         for key, name in (("I", "ID"), ("D", "EX"), ("E", "MEM"), ("W", "WB")):
-            pc = self.latches.get(key, {}).get("pc")
-            if pc is not None:
-                stages[pc] = name
+            latch = self.latches.get(key, {})
+            if latch.get("valid", 1):          # una burbuja (valid = 0) no es una instruccion
+                pc = latch.get("pc")
+                if pc is not None:
+                    stages[pc] = name
         return stages
 
     def render_prog(self) -> None:
@@ -527,16 +529,24 @@ class DebugApp(App):
             grid.add_column()
         cols = []
         for key, (name, fields) in proto.LATCHES.items():
-            col = Text(name + "\n", style=f"bold {LILAC}")
             data = self.latches.get(key)
+            bubble = data is not None and not data.get("valid", 1)    # valid = 0: burbuja
+            col = Text(name, style=f"bold {LILAC}")
+            if bubble:
+                col.append("  (burbuja)", style=MUTED)
+            col.append("\n")
             for fname, _, _ in fields:
                 col.append(f"{fname:<6}", style=MUTED)
                 if data is None:
                     col.append("--\n", style=MUTED)
-                elif fname == "rd":
-                    col.append(f"x{data[fname]}\n")
+                    continue
+                style = MUTED if bubble else ""
+                if fname == "rd":
+                    col.append(f"x{data[fname]}\n", style=style)
+                elif fname == "valid":
+                    col.append(f"{data[fname]}\n", style=MUTED if bubble else GREEN)
                 else:
-                    col.append(f"0x{data[fname]:08X}\n")
+                    col.append(f"0x{data[fname]:08X}\n", style=style)
             cols.append(col)
         grid.add_row(*cols)
         self.query_one("#pipe", Panel).set(grid)

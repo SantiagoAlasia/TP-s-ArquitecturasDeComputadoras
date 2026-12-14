@@ -132,7 +132,7 @@ module SoC_Top
         .NB_IMEM_ADDR (NB_IMEM_ADDR),
         .NB_DMEM_ADDR (NB_DMEM_ADDR)
     ) pipeline_inst (
-        .clk                    (clk),          // Salida del Clocking Wizard
+        .i_clk                    (clk),          // Salida del Clocking Wizard
         .i_reset                (cpu_rst),
         .i_enable               (cpu_en),
         .i_imem_write_enable    (imem_we),

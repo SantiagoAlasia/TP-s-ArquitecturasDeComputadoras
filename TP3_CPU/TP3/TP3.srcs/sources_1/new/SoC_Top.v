@@ -42,6 +42,7 @@ module SoC_Top
 );
     // Clocking Wizard
     wire clk;
+    wire locked;                 // 1 cuando la salida del Clocking Wizard esta estable
 
     // Debug Unit <-> Pipeline
     wire                        cpu_en;
@@ -68,8 +69,19 @@ module SoC_Top
     clk_wiz_0 generador_reloj (
         .clk_out1 (clk),     
         .reset    (i_reset),
-        .clk_in1  (i_clk)
+        .clk_in1  (i_clk),
+        .locked   (locked)
     );
+
+    // Reset del sistema: activo mientras se aprieta el boton o el reloj no esta estable
+    // (locked = 0). Se sincroniza a clk porque el boton es asincronico, y arranca en 1
+    // para que el sistema inicie en reset.
+    (* ASYNC_REG = "TRUE" *) reg [1:0] reset_sync = 2'b11;
+    
+    always @(posedge clk)
+        reset_sync <= {reset_sync[0], i_reset | ~locked};
+    
+    wire reset_sys = reset_sync[1];
 
     // Instancia de la Debug Unit
     Debug_Unit_Top #(
@@ -88,7 +100,7 @@ module SoC_Top
         .NB_ERROR      (NB_ERROR)
     ) debug_unit_inst (
         .i_clk             (clk),            // Salida del Clocking Wizard
-        .i_reset           (i_reset),
+        .i_reset           (reset_sys),
         .i_rx              (i_rx),
         .o_tx              (o_tx),
 
@@ -132,26 +144,26 @@ module SoC_Top
         .NB_IMEM_ADDR (NB_IMEM_ADDR),
         .NB_DMEM_ADDR (NB_DMEM_ADDR)
     ) pipeline_inst (
-        .i_clk                    (clk),          // Salida del Clocking Wizard
-        .i_reset                (cpu_rst),
-        .i_enable               (cpu_en),
-        .i_imem_write_enable    (imem_we),
-        .i_imem_write_address   (imem_addr),
-        .i_imem_write_data      (imem_data),
-        .i_debug_register       (rf_addr),
-        .i_debug_memory_address (dm_rd_addr),
+        .i_clk                        (clk),          // Salida del Clocking Wizard
+        .i_reset                      (cpu_rst),
+        .i_enable                     (cpu_en),
+        .i_imem_write_enable          (imem_we),
+        .i_imem_write_address         (imem_addr),
+        .i_imem_write_data            (imem_data),
+        .i_debug_register             (rf_addr),
+        .i_debug_memory_address       (dm_rd_addr),
         .i_debug_memory_write_enable  (dm_wr_en),
         .i_debug_memory_write_address (dm_wr_addr),
         .i_debug_memory_write_data    (dm_wr_data),
-        .o_debug_register_data  (rf_data),
-        .o_debug_memory_data    (dm_rd_data),
-        .o_pc                   (cpu_pc),
-        .o_mem_used_words       (mem_used_words),
-        .o_latch_if_id          (latch_if_id),
-        .o_latch_id_ex          (latch_id_ex),
-        .o_latch_ex_mem         (latch_ex_mem),
-        .o_latch_mem_wb         (latch_mem_wb),
-        .o_halt                 (halt)
+        .o_debug_register_data        (rf_data),
+        .o_debug_memory_data          (dm_rd_data),
+        .o_pc                         (cpu_pc),
+        .o_mem_used_words             (mem_used_words),
+        .o_latch_if_id                (latch_if_id),
+        .o_latch_id_ex                (latch_id_ex),
+        .o_latch_ex_mem               (latch_ex_mem),
+        .o_latch_mem_wb               (latch_mem_wb),
+        .o_halt                       (halt)
     );
 
 endmodule

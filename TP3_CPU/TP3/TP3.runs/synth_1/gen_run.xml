@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1796842310">
+<GenRun Id="synth_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1797345530">
   <File Type="VDS-TIMINGSUMMARY" Name="SoC_Top_timing_summary_synth.rpt"/>
   <File Type="RDS-DCP" Name="SoC_Top.dcp"/>
   <File Type="RDS-UTIL-PB" Name="SoC_Top_utilization_synth.pb"/>

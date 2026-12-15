@@ -362,6 +362,12 @@ class DebugApp(App):
             self.log_line("WARN", "p aborta la ejecución en curso: ya no se espera el snapshot")
         try:
             self.link.send_program(words)
+            self.pc = 0
+            self.latches = {}
+            self.regs = [0] * 32
+            self.prev_regs = [0] * 32
+            self.mem_words = []
+            self.refresh_all()
             self.phase = "idle"
             self.state_txt = "PAUSADO"
             self.log_line("TX", f"p  N={len(words)}  ({4 * len(words)} bytes)")

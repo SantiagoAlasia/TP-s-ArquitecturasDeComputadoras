@@ -362,12 +362,6 @@ class DebugApp(App):
             self.log_line("WARN", "p aborta la ejecución en curso: ya no se espera el snapshot")
         try:
             self.link.send_program(words)
-            self.pc = 0
-            self.latches = {}
-            self.regs = [0] * 32
-            self.prev_regs = [0] * 32
-            self.mem_words = []
-            self.refresh_all()
             self.phase = "idle"
             self.state_txt = "PAUSADO"
             self.log_line("TX", f"p  N={len(words)}  ({4 * len(words)} bytes)")
@@ -449,8 +443,6 @@ class DebugApp(App):
         elif header == "M":
             self.mem_words = proto.decode_words(payload)
             self.phase = "idle"               # fin del snapshot: se puede enviar de nuevo
-        elif header == "N":
-            self.log_line("ERR", "la FPGA respondió NACK")
         self.refresh_all()
 
     def _register_errors(self, errors: int) -> None:
@@ -553,6 +545,7 @@ class DebugApp(App):
                     col.append(f"{data[fname]}\n", style=MUTED if bubble else GREEN)
                 else:
                     col.append(f"0x{data[fname]:08X}\n", style=style)
+            col.rstrip()                       # sin salto de linea final: evita una linea vacia de mas
             cols.append(col)
         grid.add_row(*cols)
         self.query_one("#pipe", Panel).set(grid)

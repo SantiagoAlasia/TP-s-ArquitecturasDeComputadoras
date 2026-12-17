@@ -9,16 +9,13 @@ FPGA -> PC (tramas):  header(1) + len_lo(1) + len_hi(1) + payload(len)
     S estado: byte 0 = flags, byte 1 = errores pendientes (1 bit por error)
     C PC          R registros x0..x31
     I IF/ID   D ID/EX   E EX/MEM   W MEM/WB      M memoria de datos
-    K / N : ACK / NACK, sin longitud ni payload (un solo byte)
 """
 
 CMD_PROG = b"p"
 CMD_RUN = b"c"
 CMD_STEP = b"s"
 
-SIMPLE_FRAMES = set(b"KN")           # tramas de un solo byte
 LEN_FRAMES = set(b"SCRIDEWM")        # tramas con longitud + payload
-VALID_HEADERS = SIMPLE_FRAMES | LEN_FRAMES
 
 # Flags de la trama 'S' (1 byte)
 FLAG_RUNNING = 0x01
@@ -95,9 +92,7 @@ class FrameParser:
         frames = []
         for b in data:
             if self._state == "header":
-                if b in SIMPLE_FRAMES:
-                    frames.append((chr(b), b""))
-                elif b in LEN_FRAMES:
+                if b in LEN_FRAMES:
                     self._header, self._state = b, "len_lo"
                 # cualquier otro byte se ignora
             elif self._state == "len_lo":

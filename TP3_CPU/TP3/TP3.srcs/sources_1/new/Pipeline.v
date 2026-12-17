@@ -4,8 +4,8 @@
 // Company: UNC
 // Module Name: Pipeline
 // Project Name: TP3-RISCV
-// Description: Procesador RISC-V (RV32I) segmentado en 5 etapas (IF-ID-EX-MEM-WB).
-//              Version basica sin forwarding ni deteccion de riesgos.
+// Description: Procesador RISC-V (RV32I) segmentado en 5 etapas (IF-ID-EX-MEM-WB)
+//              con forwarding y deteccion de riesgos load-use.
 //////////////////////////////////////////////////////////////////////////////////
 
 module Pipeline
@@ -43,6 +43,8 @@ module Pipeline
     wire [31 : 0] if_id_instruction;
     wire          if_id_valid;
 
+    wire [4  : 0] id_rs1;
+    wire [4  : 0] id_rs2;
     wire [4  : 0] id_rd;
     wire [2  : 0] id_funct3;
     wire          id_funct7_bit;
@@ -65,6 +67,8 @@ module Pipeline
     wire [31 : 0] id_ex_read_data_1;
     wire [31 : 0] id_ex_read_data_2;
     wire [31 : 0] id_ex_immediate;
+    wire [4  : 0] id_ex_rs1;
+    wire [4  : 0] id_ex_rs2;
     wire [4  : 0] id_ex_rd;
     wire [2  : 0] id_ex_funct3;
     wire          id_ex_funct7_bit;
@@ -80,8 +84,12 @@ module Pipeline
     wire          id_ex_halt;
 
     wire [31 : 0] ex_result;
+    wire [31 : 0] ex_store_data;
     wire          ex_branch_taken;
     wire [31 : 0] ex_branch_target;
+    wire [1  : 0] forward_a;
+    wire [1  : 0] forward_b;
+    wire          hazard_stall;
 
     wire [31 : 0] ex_mem_pc;
     wire          ex_mem_valid;
@@ -108,7 +116,34 @@ module Pipeline
     // WB: dato a escribir en el banco de registros
     wire [31 : 0] wb_data = mem_wb_mem_to_reg ? mem_wb_load_data : mem_wb_result;
 
+    // Registro fuente usado en ID (evita stalls innecesarios en I-type, lui, jal, ecall/ebreak)
+    wire id_uses_rs1 = (id_alu_op == 2'b10) || (id_alu_op == 2'b11) ||
+                       id_mem_to_reg || id_mem_write || id_branch || id_jump_register;
+    wire id_uses_rs2 = (id_alu_op == 2'b10) || id_mem_write || id_branch;
+    wire hold_if_id  = id_halt || hazard_stall;
+
     assign o_halt = mem_wb_halt;
+
+    Hazard_Detection_Unit hazard_detection_inst (
+        .i_id_rs1           (id_rs1),
+        .i_id_rs2           (id_rs2),
+        .i_id_uses_rs1      (id_uses_rs1),
+        .i_id_uses_rs2      (id_uses_rs2),
+        .i_id_ex_rd         (id_ex_rd),
+        .i_id_ex_mem_to_reg (id_ex_mem_to_reg),
+        .o_stall            (hazard_stall)
+    );
+
+    Forwarding_Unit forwarding_unit_inst (
+        .i_id_ex_rs1        (id_ex_rs1),
+        .i_id_ex_rs2        (id_ex_rs2),
+        .i_ex_mem_rd        (ex_mem_rd),
+        .i_ex_mem_reg_write (ex_mem_reg_write),
+        .i_mem_wb_rd        (mem_wb_rd),
+        .i_mem_wb_reg_write (mem_wb_reg_write),
+        .o_forward_a        (forward_a),
+        .o_forward_b        (forward_b)
+    );
 
     Instruction_Fetch #(
         .NB_ADDR (NB_IMEM_ADDR)
@@ -116,7 +151,7 @@ module Pipeline
         .clk                  (i_clk),
         .i_reset              (i_reset),
         .i_enable             (i_enable),
-        .i_hold               (id_halt),
+        .i_hold               (hold_if_id),
         .i_branch_taken       (ex_branch_taken),
         .i_branch_target      (ex_branch_target),
         .i_imem_write_enable  (i_imem_write_enable),
@@ -131,7 +166,7 @@ module Pipeline
         .i_reset       (i_reset),
         .i_enable      (i_enable),
         .i_flush       (ex_branch_taken),
-        .i_hold        (id_halt),
+        .i_hold        (hold_if_id),
         .i_pc          (if_pc),
         .i_instruction (if_instruction),
         .o_pc          (if_id_pc),
@@ -147,6 +182,8 @@ module Pipeline
         .i_write_register  (mem_wb_rd),
         .i_write_data      (wb_data),
         .i_debug_register  (i_debug_register),
+        .o_rs1             (id_rs1),
+        .o_rs2             (id_rs2),
         .o_rd              (id_rd),
         .o_funct3          (id_funct3),
         .o_funct7_bit      (id_funct7_bit),
@@ -170,12 +207,14 @@ module Pipeline
         .clk               (i_clk),
         .i_reset           (i_reset),
         .i_enable          (i_enable),
-        .i_flush           (ex_branch_taken),
+        .i_flush           (ex_branch_taken || hazard_stall),
         .i_pc              (if_id_pc),
         .i_valid           (if_id_valid),
         .i_read_data_1     (id_read_data_1),
         .i_read_data_2     (id_read_data_2),
         .i_immediate       (id_immediate),
+        .i_rs1             (id_rs1),
+        .i_rs2             (id_rs2),
         .i_rd              (id_rd),
         .i_funct3          (id_funct3),
         .i_funct7_bit      (id_funct7_bit),
@@ -194,6 +233,8 @@ module Pipeline
         .o_read_data_1     (id_ex_read_data_1),
         .o_read_data_2     (id_ex_read_data_2),
         .o_immediate       (id_ex_immediate),
+        .o_rs1             (id_ex_rs1),
+        .o_rs2             (id_ex_rs2),
         .o_rd              (id_ex_rd),
         .o_funct3          (id_ex_funct3),
         .o_funct7_bit      (id_ex_funct7_bit),
@@ -222,7 +263,12 @@ module Pipeline
         .i_jump            (id_ex_jump),
         .i_jump_register   (id_ex_jump_register),
         .i_upper_immediate (id_ex_upper_immediate),
+        .i_forward_a       (forward_a),
+        .i_forward_b       (forward_b),
+        .i_ex_mem_result   (ex_mem_result),
+        .i_wb_data         (wb_data),
         .o_result          (ex_result),
+        .o_store_data      (ex_store_data),
         .o_branch_taken    (ex_branch_taken),
         .o_branch_target   (ex_branch_target)
     );
@@ -234,7 +280,7 @@ module Pipeline
         .i_pc         (id_ex_pc),
         .i_valid      (id_ex_valid),
         .i_result     (ex_result),
-        .i_store_data (id_ex_read_data_2),
+        .i_store_data (ex_store_data),
         .i_rd         (id_ex_rd),
         .i_funct3     (id_ex_funct3),
         .i_reg_write  (id_ex_reg_write),

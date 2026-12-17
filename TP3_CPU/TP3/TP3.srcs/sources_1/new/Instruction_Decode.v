@@ -17,6 +17,8 @@ module Instruction_Decode
     input  wire [31 : 0] i_write_data,        // desde WB
     input  wire [4  : 0] i_debug_register,
 
+    output wire [4  : 0] o_rs1,
+    output wire [4  : 0] o_rs2,
     output wire [4  : 0] o_rd,
     output wire [2  : 0] o_funct3,
     output wire          o_funct7_bit,
@@ -38,6 +40,8 @@ module Instruction_Decode
 
     localparam FUNCT7_BIT = 30;
 
+    assign o_rs1        = i_instruction[19 : 15];
+    assign o_rs2        = i_instruction[24 : 20];
     assign o_rd         = i_instruction[11 : 7];
     assign o_funct3     = i_instruction[14 : 12];
     assign o_funct7_bit = i_instruction[FUNCT7_BIT];

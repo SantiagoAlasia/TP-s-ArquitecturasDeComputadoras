@@ -15,6 +15,7 @@ module test_Pipeline;
     localparam ALU_PROGRAM     = 0;
     localparam MEMORY_PROGRAM  = 1;
     localparam CONTROL_PROGRAM = 2;
+    localparam HAZARDS_PROGRAM = 3;
 
     reg                   clk;
     reg                   reset;
@@ -38,17 +39,26 @@ module test_Pipeline;
         .NB_IMEM_ADDR (NB_ADDR),
         .NB_DMEM_ADDR (NB_ADDR)
     ) DUT (
-        .clk                    (clk),
-        .i_reset                (reset),
-        .i_enable               (enable),
-        .i_imem_write_enable    (imem_write_enable),
-        .i_imem_write_address   (imem_write_address),
-        .i_imem_write_data      (imem_write_data),
-        .i_debug_register       (debug_register),
-        .i_debug_memory_address (debug_memory_address),
-        .o_debug_register_data  (debug_register_data),
-        .o_debug_memory_data    (debug_memory_data),
-        .o_halt                 (halt)
+        .i_clk                        (clk),
+        .i_reset                      (reset),
+        .i_enable                     (enable),
+        .i_imem_write_enable          (imem_write_enable),
+        .i_imem_write_address         (imem_write_address),
+        .i_imem_write_data            (imem_write_data),
+        .i_debug_register             (debug_register),
+        .i_debug_memory_address       (debug_memory_address),
+        .i_debug_memory_write_enable  (1'b0),
+        .i_debug_memory_write_address ({NB_ADDR{1'b0}}),
+        .i_debug_memory_write_data    (32'd0),
+        .o_debug_register_data        (debug_register_data),
+        .o_debug_memory_data          (debug_memory_data),
+        .o_pc                         (),
+        .o_mem_used_words             (),
+        .o_latch_if_id                (),
+        .o_latch_id_ex                (),
+        .o_latch_ex_mem               (),
+        .o_latch_mem_wb               (),
+        .o_halt                       (halt)
     );
 
     initial clk = 0;
@@ -203,6 +213,30 @@ module test_Pipeline;
                         check_register(5'd6,  32'h00000050);   // link de jalr
                         check_register(5'd12, 32'd7);          // volvio de func
                     end
+
+                HAZARDS_PROGRAM:
+                    begin
+                        check_register(5'd1,  32'd10);         // base
+                        check_register(5'd2,  32'd15);         // EX->EX rs1
+                        check_register(5'd3,  32'd25);         // MEM->EX rs1 + EX->EX rs2
+                        check_register(5'd4,  32'd2);          // sobrescritura
+                        check_register(5'd5,  32'd12);         // prioridad EX/MEM sobre MEM/WB
+                        check_register(5'd0,  32'd0);          // x0 inmutable
+                        check_register(5'd6,  32'd7);          // no forwardea x0
+                        check_memory(8'd0,    32'h00000055);   // EX->EX rs2 store_data
+                        check_memory(8'd4,    32'h00000055);   // EX->EX rs1 direccion store
+                        check_register(5'd9,  32'h00000055);   // lw
+                        check_register(5'd10, 32'h00000056);   // load-use stall + MEM->EX rs1
+                        check_memory(8'd8,    32'h00000055);   // load-use stall + MEM->EX rs2 store
+                        check_register(5'd12, 32'd0);          // contador loop sin nops
+                        check_register(5'd13, 32'd30);         // 3 vueltas con EX->EX en bne
+                        check_register(5'd14, 32'h00000055);   // lw antes de beq
+                        check_register(5'd15, 32'd0);          // flush de beq con load-use
+                        check_register(5'd17, 32'h00000068);   // link de jalr con EX->EX rs1
+                        check_register(5'd18, 32'd0);          // flush de jalr
+                        check_register(5'd19, 32'd42);         // destino de jalr
+                        check_register(5'd20, 32'h00000055);   // lw justo antes de ebreak
+                    end
             endcase
         end
     endtask
@@ -242,6 +276,7 @@ module test_Pipeline;
         run_both_modes("alu",     ALU_PROGRAM);
         run_both_modes("memory",  MEMORY_PROGRAM);
         run_both_modes("control", CONTROL_PROGRAM);
+        run_both_modes("hazards", HAZARDS_PROGRAM);
 
         if (errores == 0)
             $display("OK   test_Pipeline");

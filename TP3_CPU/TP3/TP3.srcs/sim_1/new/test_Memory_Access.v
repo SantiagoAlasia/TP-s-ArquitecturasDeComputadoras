@@ -23,14 +23,17 @@ module test_Memory_Access;
     integer errores;
 
     Memory_Access DUT (
-        .clk             (clk),
-        .i_write_enable  (write_enable),
-        .i_address       (address),
-        .i_store_data    (store_data),
-        .i_funct3        (funct3),
-        .i_debug_address (debug_address),
-        .o_load_data     (load_data),
-        .o_debug_data    (debug_data)
+        .clk                   (clk),
+        .i_write_enable        (write_enable),
+        .i_address             (address),
+        .i_store_data          (store_data),
+        .i_funct3              (funct3),
+        .i_debug_address       (debug_address),
+        .i_debug_write_enable  (1'b0),
+        .i_debug_write_address (8'd0),
+        .i_debug_write_data    (32'd0),
+        .o_load_data           (load_data),
+        .o_debug_data          (debug_data)
     );
 
     initial clk = 0;

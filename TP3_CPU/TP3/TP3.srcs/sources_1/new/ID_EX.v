@@ -22,6 +22,8 @@ module ID_EX
     input  wire [NB_DATA - 1 : 0] i_read_data_1,
     input  wire [NB_DATA - 1 : 0] i_read_data_2,
     input  wire [NB_DATA - 1 : 0] i_immediate,
+    input  wire [NB_REG  - 1 : 0] i_rs1,
+    input  wire [NB_REG  - 1 : 0] i_rs2,
     input  wire [NB_REG  - 1 : 0] i_rd,
     input  wire [2 : 0]           i_funct3,
     input  wire                   i_funct7_bit,
@@ -41,6 +43,8 @@ module ID_EX
     output wire [NB_DATA - 1 : 0] o_read_data_1,
     output wire [NB_DATA - 1 : 0] o_read_data_2,
     output wire [NB_DATA - 1 : 0] o_immediate,
+    output wire [NB_REG  - 1 : 0] o_rs1,
+    output wire [NB_REG  - 1 : 0] o_rs2,
     output wire [NB_REG  - 1 : 0] o_rd,
     output wire [2 : 0]           o_funct3,
     output wire                   o_funct7_bit,
@@ -56,9 +60,9 @@ module ID_EX
     output wire                   o_halt
 );
 
-    // pc, rs1, rs2, imm + rd + funct3 + valid/funct7 + 11 bits de control
+    // pc, rs1v, rs2v, imm + rs1, rs2, rd + funct3 + valid/funct7 + 11 bits de control
     localparam NB_CONTROL = 11;
-    localparam NB_LATCH   = 4 * NB_DATA + NB_REG + 3 + 2 + NB_CONTROL;
+    localparam NB_LATCH   = 4 * NB_DATA + 3 * NB_REG + 3 + 2 + NB_CONTROL;
 
     Registro #(
         .NB (NB_LATCH)
@@ -67,11 +71,11 @@ module ID_EX
         .i_reset  (i_reset || (i_enable && i_flush)),
         .i_enable (i_enable),
         .i_data   ({i_pc, i_valid, i_read_data_1, i_read_data_2, i_immediate,
-                    i_rd, i_funct3, i_funct7_bit,
+                    i_rs1, i_rs2, i_rd, i_funct3, i_funct7_bit,
                     i_reg_write, i_mem_write, i_mem_to_reg, i_alu_src, i_alu_op,
                     i_branch, i_jump, i_jump_register, i_upper_immediate, i_halt}),
         .o_data   ({o_pc, o_valid, o_read_data_1, o_read_data_2, o_immediate,
-                    o_rd, o_funct3, o_funct7_bit,
+                    o_rs1, o_rs2, o_rd, o_funct3, o_funct7_bit,
                     o_reg_write, o_mem_write, o_mem_to_reg, o_alu_src, o_alu_op,
                     o_branch, o_jump, o_jump_register, o_upper_immediate, o_halt})
     );

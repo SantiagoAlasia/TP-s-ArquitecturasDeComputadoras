@@ -47,20 +47,12 @@ module Register_File
             registers[i_write_register] <= i_write_data;
     end
 
-    function [NB_DATA - 1 : 0] read_register;
-        input [NB_REG - 1 : 0] register;
-        begin
-            if (register == ZERO)
-                read_register = {NB_DATA{1'b0}};
-            else if (write && (register == i_write_register))
-                read_register = i_write_data;
-            else
-                read_register = registers[register];
-        end
-    endfunction
-
-    assign o_read_data_1 = read_register(i_read_register_1);
-    assign o_read_data_2 = read_register(i_read_register_2);
+    assign o_read_data_1 = (i_read_register_1 == ZERO) ? {NB_DATA{1'b0}} :
+                           (write && (i_read_register_1 == i_write_register)) ? i_write_data :
+                           registers[i_read_register_1];
+    assign o_read_data_2 = (i_read_register_2 == ZERO) ? {NB_DATA{1'b0}} :
+                           (write && (i_read_register_2 == i_write_register)) ? i_write_data :
+                           registers[i_read_register_2];
     assign o_debug_data  = registers[i_debug_register];
 
 endmodule

@@ -9,7 +9,7 @@
 module SoC_Top
 #(
     // UART
-    parameter CLK_FREQ_HZ  = 50_000_000,
+    parameter CLK_FREQ_HZ  = 70_000_000,
     parameter BAUD_RATE    = 115_200,
     parameter TIMEOUT_MS   = 50,
     parameter N_DIR        = 16,

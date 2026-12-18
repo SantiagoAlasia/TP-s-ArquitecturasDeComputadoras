@@ -57,6 +57,7 @@ if {$::dispatch::connected} {
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 1
+set_param xicom.use_bs_reader 1
 set_param general.usePosixSpawnForFork 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35tcpg236-1
@@ -104,6 +105,8 @@ read_verilog -library xil_defaultlib {
   /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Pipeline.v
   /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/ALU_Core.v
   /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/SoC_Top.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Forwarding_Unit.v
+  /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/new/Hazard_Detection_Unit.v
 }
 read_ip -quiet /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
 set_property used_in_implementation false [get_files -all /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_board.xdc]

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Tue Dec 15 19:04:41 2026
+| Date         : Thu Dec 17 20:00:29 2026
 | Host         : santiagoalasia-X510UQ running 64-bit Linux Mint 22.3
 | Command      : report_utilization -file SoC_Top_utilization_synth.rpt -pb SoC_Top_utilization_synth.pb
 | Design       : SoC_Top
@@ -31,17 +31,17 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                | 3072 |     0 |          0 |     20800 | 14.77 |
-|   LUT as Logic             | 2368 |     0 |          0 |     20800 | 11.38 |
+| Slice LUTs*                | 3132 |     0 |          0 |     20800 | 15.06 |
+|   LUT as Logic             | 2428 |     0 |          0 |     20800 | 11.67 |
 |   LUT as Memory            |  704 |     0 |          0 |      9600 |  7.33 |
 |     LUT as Distributed RAM |  704 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
-| Slice Registers            | 1866 |     0 |          0 |     41600 |  4.49 |
-|   Register as Flip Flop    | 1866 |     0 |          0 |     41600 |  4.49 |
+| Slice Registers            | 1873 |     0 |          0 |     41600 |  4.50 |
+|   Register as Flip Flop    | 1873 |     0 |          0 |     41600 |  4.50 |
 |   Register as Latch        |    0 |     0 |          0 |     41600 |  0.00 |
-| F7 Muxes                   |  658 |     0 |          0 |     16300 |  4.04 |
-| F8 Muxes                   |  170 |     0 |          0 |      8150 |  2.09 |
-| Unique Control Sets        |   80 |       |          0 |      8150 |  0.98 |
+| F7 Muxes                   |  640 |     0 |          0 |     16300 |  3.93 |
+| F8 Muxes                   |  130 |     0 |          0 |      8150 |  1.60 |
+| Unique Control Sets        |   79 |       |          0 |      8150 |  0.97 |
 +----------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
@@ -64,7 +64,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
 | 7     |          Yes |         Set |            - |
-| 1859  |          Yes |       Reset |            - |
+| 1866  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -156,17 +156,17 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     | 1859 |        Flop & Latch |
-| LUT6     | 1662 |                 LUT |
+| FDRE     | 1866 |        Flop & Latch |
+| LUT6     | 1657 |                 LUT |
 | RAMD64E  |  688 |  Distributed Memory |
-| MUXF7    |  658 |               MuxFx |
-| LUT5     |  358 |                 LUT |
-| LUT3     |  191 |                 LUT |
-| LUT2     |  187 |                 LUT |
-| LUT4     |  174 |                 LUT |
-| MUXF8    |  170 |               MuxFx |
+| MUXF7    |  640 |               MuxFx |
+| LUT5     |  299 |                 LUT |
+| LUT4     |  283 |                 LUT |
+| LUT3     |  206 |                 LUT |
+| LUT2     |  179 |                 LUT |
+| MUXF8    |  130 |               MuxFx |
 | CARRY4   |   66 |          CarryLogic |
-| LUT1     |   29 |                 LUT |
+| LUT1     |   31 |                 LUT |
 | RAMD32   |   20 |  Distributed Memory |
 | OBUF     |    7 |                  IO |
 | FDSE     |    7 |        Flop & Latch |

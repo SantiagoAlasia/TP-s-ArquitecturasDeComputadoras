@@ -3,8 +3,8 @@
 # SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Tue Dec 15 19:03:20 2026
-# Process ID         : 11246
+# Start of session at: Thu Dec 17 19:59:03 2026
+# Process ID         : 28695
 # Current directory  : /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1
 # Command line       : vivado -log SoC_Top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source SoC_Top.tcl
 # Log file           : /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.runs/synth_1/SoC_Top.vds
@@ -13,12 +13,12 @@
 # Platform           : Linuxmint
 # Operating System   : Linux Mint 22.3
 # Processor Detail   : Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz
-# CPU Frequency      : 3099.990 MHz
+# CPU Frequency      : 3101.112 MHz
 # CPU Physical cores : 2
 # CPU Logical cores  : 4
 # Host memory        : 8200 MB
 # Swap memory        : 2147 MB
 # Total Virtual      : 10347 MB
-# Available Virtual  : 4563 MB
+# Available Virtual  : 4226 MB
 #-----------------------------------------------------------
 source SoC_Top.tcl -notrace

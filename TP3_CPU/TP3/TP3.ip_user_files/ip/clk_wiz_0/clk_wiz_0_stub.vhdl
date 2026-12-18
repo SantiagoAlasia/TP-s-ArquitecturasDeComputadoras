@@ -2,7 +2,7 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
--- Date        : Wed Dec  9 15:35:02 2026
+-- Date        : Thu Dec 17 19:46:46 2026
 -- Host        : santiagoalasia-X510UQ running 64-bit Linux Mint 22.3
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/santiagoalasia/Documentos/UNC/ArquitecturaDeComputadoras/TP-s-ArquitecturasDeComputadoras/TP3_CPU/TP3/TP3.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_stub.vhdl

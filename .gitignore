@@ -38,3 +38,31 @@ venv.bak/
 # Variables de entorno y secretos
 .env
 *.env
+
+# Carpetas generadas por Vivado
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+
+# Archivos de log y temporales
+*.jou
+*.log
+*.str
+*.dmp
+*.pb
+*.wdb
+vivado*.backup.jou
+vivado*.backup.log
+
+# Archivos de salida / compilación (opcional: quitar si quieres versionar el bitstream)
+*.bit
+*.bin
+*.ltx
+*.xsa
+
+# Carpeta oculta de estado local de Vivado
+.Xil/

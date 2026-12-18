@@ -1,0 +1,27 @@
+00500093 // addi x1, x0, 5
+FFD00113 // addi x2, x0, -3
+800001B7 // lui x3, 0x80000
+00000013 // nop
+00000013 // nop
+00208233 // add x4, x1, x2
+402082B3 // sub x5, x1, x2
+00109333 // sll x6, x1, x1
+0011D3B3 // srl x7, x3, x1
+4011D433 // sra x8, x3, x1
+0020F4B3 // and x9, x1, x2
+0020E533 // or x10, x1, x2
+0020C5B3 // xor x11, x1, x2
+00112633 // slt x12, x2, x1
+001136B3 // sltu x13, x2, x1
+FF608713 // addi x14, x1, -10
+00F17793 // andi x15, x2, 0xF
+0300E813 // ori x16, x1, 0x30
+FFF0C893 // xori x17, x1, -1
+00012913 // slti x18, x2, 0
+FFF0B993 // sltiu x19, x1, -1
+00309A13 // slli x20, x1, 3
+01F1DA93 // srli x21, x3, 31
+41F1DB13 // srai x22, x3, 31
+40000B93 // addi x23, x0, 1024
+7FF17C13 // andi x24, x2, 0x7FF
+00000073 // ecall

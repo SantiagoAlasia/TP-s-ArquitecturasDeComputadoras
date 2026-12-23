@@ -38,10 +38,6 @@ set_property PACKAGE_PIN W18 [get_ports {o_leds[4]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {o_leds[4]}]
 set_property PACKAGE_PIN U15 [get_ports {o_leds[5]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {o_leds[5]}]
-set_property PACKAGE_PIN U14 [get_ports {o_leds[6]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {o_leds[6]}]
-set_property PACKAGE_PIN V14 [get_ports {o_leds[7]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {o_leds[7]}]
 
 ## ---------- Configuracion general (recomendada por Digilent) ----------
 set_property CONFIG_VOLTAGE 3.3 [current_design]

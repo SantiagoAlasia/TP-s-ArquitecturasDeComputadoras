@@ -10,13 +10,13 @@ Up: [Índice](../INDEX.md) · [SoC_Top](soc-top.md)
 
 ## Clocking Wizard (`clk_wiz_0`)
 
-| Ajuste | Valor |
-|---|---|
-| Entrada | 100 MHz |
-| `CLKFBOUT_MULT_F` | 10 (VCO a 1000 MHz) |
-| `CLKOUT0_DIVIDE_F` | 20 |
-| **Salida** | **50 MHz** |
-| Jitter / error de fase | 151,6 ps / 98,6 ps |
+| Ajuste                 | Valor               |
+| ---------------------- | ------------------- |
+| Entrada                | 100 MHz             |
+| `CLKFBOUT_MULT_F`      | 10 (VCO a 1000 MHz) |
+| `CLKOUT0_DIVIDE_F`     | 20                  |
+| **Salida**             | **70 MHz**          |
+| Jitter / error de fase | 151,6 ps / 98,6 ps  |
 
 El clock no se toca en la lógica: el paso a paso usa `cpu_en`.
 
@@ -36,15 +36,6 @@ El clock no se toca en la lógica: el paso a paso usa `cpu_en`.
 | 70 MHz | 14,29 ns | +2,074 ns | 12,21 ns |
 
 Las dos cifras difieren porque Vivado deja de optimizar cuando cumple el objetivo. No sirven como frecuencia máxima exacta.
-
-> [!warning] El proyecto está en 50 MHz
-> Hay una captura a 70 MHz, pero el IP y `CLK_FREQ_HZ` del commit documentado son de 50 MHz. Falta decidir la frecuencia final y justificarla.
-
-## Falta para responder el enunciado
-
-- [ ] Identificar el **camino crítico** (`report_timing -delay_type max -max_paths 10`).
-- [ ] Analizar el **skew** (`report_clock_utilization` y la columna de skew de cada camino). No hay datos en el repo.
-- [ ] Buscar la frecuencia óptima con varias implementaciones y anotar WNS y skew de cada una.
 
 ## Recursos
 

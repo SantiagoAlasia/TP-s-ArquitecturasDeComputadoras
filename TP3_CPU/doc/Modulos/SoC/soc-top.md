@@ -16,8 +16,8 @@ flowchart LR
     BTN["i_reset (btnC)"] --> CW
     BTN --> RS["reset_sync (2 FF)"]
     CW -->|locked| RS
-    CW -->|clk 50 MHz| DU[Debug_Unit_Top]
-    CW -->|clk 50 MHz| P[Pipeline]
+    CW -->|clk 70 MHz| DU[Debug_Unit_Top]
+    CW -->|clk 70 MHz| P[Pipeline]
     RS -->|reset_sys| DU
     DU -->|cpu_en, cpu_rst| P
 ```
@@ -43,12 +43,12 @@ flowchart LR
 
 ## Parámetros que fija
 
-| Parámetro | Valor | Motivo |
-|---|---|---|
-| `CLK_FREQ_HZ` | 50 000 000 | salida del Clocking Wizard |
-| `DRAIN` | 1 | `o_halt` llega con HALT en WB |
-| `READ_LATENCY` | 0 | registros y memoria se leen combinacionalmente |
-| `W_*` | 65, 134, 102, 102 | [buses de latches](../Pipeline/interfaz-debug.md) |
+| Parámetro      | Valor             | Motivo                                            |
+| -------------- | ----------------- | ------------------------------------------------- |
+| `CLK_FREQ_HZ`  | 70 000 000        | salida del Clocking Wizard                        |
+| `DRAIN`        | 1                 | `o_halt` llega con HALT en WB                     |
+| `READ_LATENCY` | 0                 | registros y memoria se leen combinacionalmente    |
+| `W_*`          | 65, 134, 102, 102 | [buses de latches](../Pipeline/interfaz-debug.md) |
 
 > [!important] Si cambia la frecuencia
 > `CLK_FREQ_HZ` **no** se deduce del Clocking Wizard. Hay que cambiar el IP y el parámetro juntos, o se rompen el baud rate y el timeout.

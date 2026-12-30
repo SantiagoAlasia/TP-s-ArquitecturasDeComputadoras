@@ -48,13 +48,13 @@ Un snapshot son 8 tramas, siempre en este orden:
 
 ## Trama `S`
 
-| Byte | Bits | Contenido |
-|---|---|---|
-| 0 | 0 | running (en la práctica siempre 0: el snapshot sale con el CPU detenido) |
-| 0 | 1 | halted |
-| 0 | 2 | pipeline vacío (`!dirty \|\| halted`) |
-| 1 | 0–5 | errores pendientes, ver [Error Controller](error-controller.md) |
-| 2–3 | | cero |
+| Byte | Bits | Contenido                                                                |
+| ---- | ---- | ------------------------------------------------------------------------ |
+| 0    | 0    | running (en la práctica siempre 0: el snapshot sale con el CPU detenido) |
+| 0    | 1    | halted                                                                   |
+| 0    | 2    | pipeline vacío (`!dirty \|\| halted`)                                    |
+| 1    | 0–5  | errores pendientes, ver [Error Controller](error-controller.md)          |
+| 2–3  |      | cero                                                                     |
 
 ## Tamaño y duración
 

@@ -24,14 +24,14 @@ flowchart LR
 
 ## Módulos
 
-| Módulo | Etapa | Rol |
-|---|---|---|
-| `Instruction_Fetch`, `Instruction_Memory` | IF | PC y memoria de programa (256 palabras) |
-| `IF_ID`, `ID_EX`, `EX_MEM`, `MEM_WB` | latches | Construidos sobre `Registro` (reset síncrono + enable) |
-| `Instruction_Decode`, `Control_Unit`, `Register_File`, `Immediate_Generator` | ID | Decodificación |
-| `Execute`, `ALU_Control`, `ALU_Core` | EX | Operación y saltos |
-| `Memory_Access`, `Data_Memory` | MEM | Loads y stores (256 palabras) |
-| `Forwarding_Unit`, `Hazard_Detection_Unit` | control | Ver [Riesgos y HALT](riesgos.md) |
+| Módulo                                                                       | Etapa   | Rol                                                    |
+| ---------------------------------------------------------------------------- | ------- | ------------------------------------------------------ |
+| `Instruction_Fetch`, `Instruction_Memory`                                    | IF      | PC y memoria de programa (256 palabras)                |
+| `IF_ID`, `ID_EX`, `EX_MEM`, `MEM_WB`                                         | latches | Construidos sobre `Registro` (reset síncrono + enable) |
+| `Instruction_Decode`, `Control_Unit`, `Register_File`, `Immediate_Generator` | ID      | Decodificación                                         |
+| `Execute`, `ALU_Control`, `ALU_Core`                                         | EX      | Operación y saltos                                     |
+| `Memory_Access`, `Data_Memory`                                               | MEM     | Loads y stores (256 palabras)                          |
+| `Forwarding_Unit`, `Hazard_Detection_Unit`                                   | control | Ver [Riesgos y HALT](riesgos.md)                       |
 
 Parámetros: `NB_IMEM_ADDR = 8` y `NB_DMEM_ADDR = 8` (1 KiB cada memoria).
 

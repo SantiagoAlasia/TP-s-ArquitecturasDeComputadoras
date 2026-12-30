@@ -13,6 +13,23 @@
             "state": {
               "type": "markdown",
               "state": {
+                "file": "INDEX.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "INDEX"
+            }
+          },
+          {
+            "id": "311460b1b94b7441",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
                 "file": "Proyecto/glosario.md",
                 "mode": "source",
                 "source": false,
@@ -24,7 +41,8 @@
               "title": "glosario"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -86,7 +104,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "d4a3cc3327e13d1f",
@@ -191,21 +210,27 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "8305a2845a068aff",
+  "active": "311460b1b94b7441",
   "lastOpenFiles": [
-    "Proyecto/verificacion.md",
-    "Proyecto/decisiones.md",
+    "INDEX.md",
     "Proyecto/pendientes.md",
-    "DebugUnit/serializer.md",
-    "DebugUnit/protocolo-uart.md",
-    "DebugUnit/command-decoder.md",
+    "Proyecto/decisiones.md",
+    "Proyecto/verificacion.md",
+    "SoC/clock-timing.md",
+    "SoC/soc-top.md",
     "TUI/tui.md",
     "TUI/ensamblador.md",
+    "DebugUnit/program-loader.md",
+    "DebugUnit/command-decoder.md",
+    "DebugUnit/uart-core.md",
+    "DebugUnit/protocolo-uart.md",
+    "DebugUnit/debug-unit.md",
     "Pipeline/interfaz-debug.md",
     "Pipeline/riesgos.md",
     "Pipeline/etapas.md",
     "Pipeline/pipeline.md",
-    "INDEX.md",
-    "arquitectura.md"
+    "arquitectura.md",
+    "Proyecto/glosario.md",
+    "DebugUnit/serializer.md"
   ]
 }

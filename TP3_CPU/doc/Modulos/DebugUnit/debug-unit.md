@@ -47,18 +47,18 @@ flowchart TB
 
 ## Parámetros
 
-| Parámetro | Default del módulo | Valor desde `SoC_Top` |
-|---|---|---|
-| `CLK_FREQ_HZ` | 100 MHz | **50 MHz** |
-| `BAUD_RATE` | 115200 | 115200 |
-| `IMEM_DEPTH`, `DMEM_DEPTH` | 256 | 256 |
-| `HALT_WORD` | `0x00100073` | (default) |
-| `TIMEOUT_MS` | 50 | 50 |
-| `DRAIN` | 4 | **1** |
-| `RESET_CYCLES` | 2 | (default) |
-| `READ_LATENCY` | 1 | **0** |
-| `W_IF_ID/ID_EX/EX_MEM/MEM_WB` | 64/133/101/101 | **65/134/102/102** |
-| `N_DIR` (FIFOs) | 16 | 16 |
-| `NB_ERROR` | 6 | 6 |
+| Parámetro                     | Default del módulo | Valor desde `SoC_Top` |
+| ----------------------------- | ------------------ | --------------------- |
+| `CLK_FREQ_HZ`                 | 100 MHz            | **70 MHz**            |
+| `BAUD_RATE`                   | 115200             | 115200                |
+| `IMEM_DEPTH`, `DMEM_DEPTH`    | 256                | 256                   |
+| `HALT_WORD`                   | `0x00100073`       | (default)             |
+| `TIMEOUT_MS`                  | 50                 | 50                    |
+| `DRAIN`                       | 4                  | **1**                 |
+| `RESET_CYCLES`                | 2                  | (default)             |
+| `READ_LATENCY`                | 1                  | **0**                 |
+| `W_IF_ID/ID_EX/EX_MEM/MEM_WB` | 64/133/101/101     | **65/134/102/102**    |
+| `N_DIR` (FIFOs)               | 16                 | 16                    |
+| `NB_ERROR`                    | 6                  | 6                     |
 
 Los defaults del módulo quedaron de una versión anterior: el sistema real usa los de la tercera columna.

@@ -40,5 +40,4 @@ Documentación de `TP3_CPU` (Arquitectura de Computadoras, UNC): procesador RV32
 **Proyecto**
 - [Verificación](Proyecto/verificacion.md)
 - [Decisiones](Proyecto/decisiones.md)
-- [Pendientes y hallazgos](Proyecto/pendientes.md)
 - [Glosario](Proyecto/glosario.md)

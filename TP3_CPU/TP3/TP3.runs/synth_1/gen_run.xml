@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenRun Id="synth_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1797372197">
-  <File Type="VDS-TIMINGSUMMARY" Name="SoC_Top_timing_summary_synth.rpt"/>
   <File Type="RDS-DCP" Name="SoC_Top.dcp"/>
-  <File Type="RDS-UTIL-PB" Name="SoC_Top_utilization_synth.pb"/>
-  <File Type="RDS-UTIL" Name="SoC_Top_utilization_synth.rpt"/>
-  <File Type="RDS-PROPCONSTRS" Name="SoC_Top_drc_synth.rpt"/>
   <File Type="RDS-RDS" Name="SoC_Top.vds"/>
   <File Type="REPORTS-TCL" Name="SoC_Top_reports.tcl"/>
-  <File Type="VDS-TIMING-PB" Name="SoC_Top_timing_summary_synth.pb"/>
   <File Type="PA-TCL" Name="SoC_Top.tcl"/>
+  <File Type="RDS-UTIL" Name="SoC_Top_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="SoC_Top_utilization_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/Baud_Rate_Generator.v">

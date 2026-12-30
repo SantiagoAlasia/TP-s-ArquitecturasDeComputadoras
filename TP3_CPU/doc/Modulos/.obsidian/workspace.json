@@ -25,7 +25,7 @@
             }
           },
           {
-            "id": "311460b1b94b7441",
+            "id": "3d5ec7d3c875056e",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -41,8 +41,7 @@
               "title": "glosario"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -210,12 +209,13 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "311460b1b94b7441",
+  "active": "8305a2845a068aff",
   "lastOpenFiles": [
+    "Proyecto/glosario.md",
+    "Proyecto/verificacion.md",
+    "Proyecto/decisiones.md",
     "INDEX.md",
     "Proyecto/pendientes.md",
-    "Proyecto/decisiones.md",
-    "Proyecto/verificacion.md",
     "SoC/clock-timing.md",
     "SoC/soc-top.md",
     "TUI/tui.md",
@@ -230,7 +230,6 @@
     "Pipeline/etapas.md",
     "Pipeline/pipeline.md",
     "arquitectura.md",
-    "Proyecto/glosario.md",
     "DebugUnit/serializer.md"
   ]
 }
